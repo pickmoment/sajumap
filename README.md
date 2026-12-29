@@ -1,5 +1,7 @@
 # 사주맵
 
+**[사주맵 바로 열기](https://pickmoment.github.io/sajumap/)** · [명리학 강좌](https://pickmoment.github.io/sajumap/#course)
+
 출생과 비교 시점의 태양 위치, 절기와 사주를 함께 살펴보는 한국어 웹 프로그램입니다. 계산과 질문 생성은 브라우저에서 실행합니다. API 키나 회원가입이 필요 없습니다.
 
 **[오프라인 프로그램 열기](output/sajumap.html)** · [태양 지도](output/desktop.png) · [원국과 외부운](output/overview.png) · [두 사람 비교](output/compare.png) · [대운·달력](output/flow.png) · [모바일 화면](output/mobile.png)
@@ -114,6 +116,10 @@
 배분은 [사주맵의 월률분야 기준](docs/myeong.md)을 사용합니다. 실제 두 절입 사이의 시간을 30일 비율로 나누며 학파마다 방식이 다를 수 있습니다. AI 질문의 ‘원국 구조·사령과 판단 근거 포함’을 선택하면 출생 기준 결과를 질문에 추가할 수 있습니다.
 
 ## 개발과 빌드
+
+### GitHub Pages 배포
+
+`main`에 푸시하면 [배포 워크플로](.github/workflows/pages.yml)가 Node.js 24에서 `npm ci`와 `npm run check`를 실행합니다. 테스트와 빌드 검증을 통과하면 `dist/` 내용만 GitHub Pages에 게시합니다. [Actions](https://github.com/pickmoment/sajumap/actions/workflows/pages.yml)에서 배포 결과를 확인하거나 `main`을 선택해 다시 실행할 수 있습니다.
 
 ### 앱 식별자
 

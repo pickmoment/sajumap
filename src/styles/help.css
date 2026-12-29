@@ -1,0 +1,119 @@
+#hint {
+  position: fixed;
+  z-index: 100;
+  width: min(340px, calc(100vw - 20px));
+  max-height: calc(100dvh - 20px);
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid #55758e;
+  padding: 12px 15px;
+  background: #182b40;
+  box-shadow: 0 8px 28px #050b16a8;
+  font-size: 14px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+#hint span {
+  white-space: pre-line;
+}
+#hint b {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 5px;
+}
+.title-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+button.term-help {
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 2px;
+  text-decoration: underline dotted #788ca5;
+  text-underline-offset: 4px;
+  cursor: help;
+}
+button.term-help:hover {
+  color: var(--aqua);
+}
+#pageHelp,
+#flowHelp {
+  text-decoration: none;
+  background: #172c3e;
+  border: 1px solid #335267;
+  color: var(--aqua);
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 18px;
+  white-space: nowrap;
+}
+.meaning-text p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.meaning-text strong {
+  color: var(--aqua);
+  font-weight: 500;
+  margin-right: 9px;
+}
+.meaning-text p + p {
+  color: #b0bfd5;
+  font-size: 13px;
+}
+.board-guide {
+  margin-top: 12px;
+  border-left: 3px solid var(--violet);
+  background: #1d263b;
+  padding: 10px 14px;
+  border-radius: 0 10px 10px 0;
+  font-size: 14px;
+}
+.board-guide b {
+  color: var(--violet);
+  margin-right: 10px;
+}
+.board-guide small {
+  margin-left: 8px;
+}
+.board-guide.hidden-guide {
+  --violet: var(--aqua);
+  background: #132d37;
+}
+.board-links [data-match-slot][aria-pressed='true'] {
+  background: #13343f;
+  color: var(--aqua);
+  border-color: var(--aqua);
+}
+.board-cell[data-echo='chosen'] {
+  background: #13404d;
+  outline-width: 2px;
+}
+.board-reading .meaning-text p {
+  margin-top: 3px;
+}
+#dayLinks button.term-help {
+  margin-right: 10px;
+}
+@media (max-width: 600px) {
+  .meaning-text p,
+  #hint {
+    font-size: 13px;
+  }
+  .board-guide {
+    padding: 8px 10px;
+  }
+  .title-line {
+    gap: 8px;
+  }
+  #pageHelp,
+  #flowHelp {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}

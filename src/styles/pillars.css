@@ -1,0 +1,48 @@
+.stem-pair {
+  display: grid;
+  grid-template-columns: 1fr minmax(72px, 0.85fr) 1fr;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.stem-node small {
+  display: block;
+  margin-bottom: 3px;
+}
+.stem-node strong {
+  font:
+    600 20px/1.5 Batang,
+    serif;
+}
+.stem-node span {
+  font-size: 13px;
+  color: #ced9e9;
+  margin-left: 6px;
+}
+.flow-rule {
+  font-size: 13px;
+  line-height: 1.25;
+}
+.flow-rule span {
+  display: block;
+  font:
+    23px/1.05 'Segoe UI Symbol',
+    sans-serif;
+}
+.relation-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.relation-name {
+  margin-top: 10px;
+}
+.relation-name b {
+  font-size: 17px;
+  color: var(--selected);
+}
+.relation-name span {
+  font-size: 14px;
+}

@@ -1,0 +1,30 @@
+{
+  "name": "sajumap",
+  "appId": "com.pickmoment.sajumap",
+  "homepage": "https://pickmoment.github.io/sajumap/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pickmoment/sajumap.git"
+  },
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "dev": "node scripts/server.js",
+    "start": "npm run dev",
+    "build": "node scripts/build.js",
+    "build:web": "node scripts/build.js web",
+    "build:offline": "node scripts/build.js offline",
+    "preview": "node scripts/server.js --preview",
+    "test": "node --test --test-isolation=none tests/*.test.js",
+    "check": "npm test && npm run build && node scripts/check.js",
+    "format": "prettier --write src scripts tests"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3"
+  }
+}

@@ -1,0 +1,323 @@
+.branch-intro p {
+  margin: 0;
+  font-size: 14px;
+}
+.branch-mode {
+  display: flex;
+  gap: 3px;
+  background: #0a1320;
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 12px;
+}
+.branch-mode button {
+  font-size: 14px;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  padding: 7px 18px;
+}
+.branch-mode [aria-pressed='true'] {
+  color: #192536;
+  background: var(--gold);
+}
+.layer-controls {
+  display: flex;
+  gap: 9px;
+  align-items: stretch;
+  margin: 16px 0 6px;
+}
+.layer-controls button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: #101d2d;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 400;
+  padding: 10px 12px;
+}
+.layer-controls [data-layer='원국'] {
+  flex: 1.4;
+}
+.layer-controls button span::before {
+  content: '+';
+  margin-right: 6px;
+}
+.layer-controls button[aria-pressed='true'] {
+  border-color: #509997;
+  background: #15343f;
+  color: var(--aqua);
+}
+.layer-controls button[aria-pressed='true'] span::before {
+  content: '✓';
+}
+.layer-controls b {
+  color: var(--paper);
+  font-size: 15px;
+}
+.layer-controls select {
+  font-size: 14px;
+}
+.layer-caption,
+.example-label {
+  color: var(--dim);
+  font-size: 13px;
+}
+.example-label {
+  padding: 12px 16px;
+  border-left: 2px solid var(--aqua);
+  background: #142a37;
+}
+.branch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(410px, 1fr);
+  align-items: start;
+  gap: 26px;
+  margin: 12px 0 26px;
+}
+#branchCircle {
+  margin: auto;
+  max-width: 550px;
+  position: relative;
+  container-type: inline-size;
+}
+#branchCircle svg {
+  width: 100%;
+}
+#branchCircle button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 12.1%;
+  height: 11.25%;
+  padding: 0;
+  border-radius: 28%;
+  border: 1px solid #35465a;
+  background: #122135;
+  color: #9caec4;
+  line-height: 1.15;
+  font-size: 3cqw;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#branchCircle button.present {
+  background: #1c3244;
+  color: var(--node);
+  border-color: var(--node);
+}
+#branchCircle button.highlight,
+#branchCircle button:hover {
+  border-color: var(--node);
+  color: var(--node);
+  background: #21394d;
+  box-shadow: 0 0 0 2px var(--node);
+}
+#branchCircle button.muted {
+  color: #92a2b7;
+  border-color: #415368;
+  background: #112134;
+}
+#branchCircle button[aria-pressed='true'] {
+  background: #fae0af;
+  color: #1a263a;
+  box-shadow: none;
+  border-color: #fff0ca;
+}
+#branchCircle button b {
+  font:
+    600 4.5cqw/1.2 Batang,
+    serif;
+}
+#branchCircle button small {
+  display: block;
+  font-size: 2.55cqw;
+  color: #ebf4ff;
+}
+#branchCircle button[aria-pressed='true'] small {
+  color: inherit;
+}
+#branchSolar {
+  text-align: center;
+}
+#branchSolar p {
+  font-size: 13px;
+  margin: 3px 0;
+}
+.branch-side {
+  padding: 22px;
+  margin-top: 14px;
+  min-width: 0;
+}
+#branchFilters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+#branchFilters button {
+  padding: 8px 0;
+  font-size: 14px;
+  color: #e0e8f7;
+  background: #0e1c2d;
+}
+#branchFilters i {
+  display: inline-block;
+  vertical-align: middle;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  background: var(--relation);
+  border-radius: 50%;
+}
+#branchFilters button[aria-pressed='true'],
+.branch-list button[aria-pressed='true'] {
+  border-color: var(--relation);
+  color: var(--relation);
+  background: color-mix(in srgb, var(--relation) 9%, #0c1828);
+}
+#branchFilters button:hover,
+.branch-list button:hover {
+  border-color: var(--relation);
+}
+.branch-title {
+  margin-top: 20px;
+}
+.branch-title h2 {
+  font-size: 18px;
+}
+.branch-guide,
+.branch-fact,
+.branch-fact p {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.branch-fact {
+  padding: 12px 16px;
+  background: #0b1626;
+  border-radius: 12px;
+}
+.branch-fact b {
+  font-size: 16px;
+  color: var(--gold);
+}
+.branch-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 16px;
+  max-height: 425px;
+  overflow: auto;
+  padding: 3px;
+}
+.branch-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  gap: 8px;
+  border: 1px solid transparent;
+  color: var(--relation);
+  background: #0d1929;
+  font-weight: 500;
+  padding: 11px 12px;
+  font-size: 15px;
+}
+.branch-list button small {
+  text-align: right;
+  color: #c2cfe2;
+}
+.branch-list button span {
+  flex: none;
+}
+.branch-list em {
+  font: 500 11px sans-serif;
+  margin-left: 6px;
+  border: 1px solid #517181;
+  border-radius: 6px;
+  padding: 2px 5px;
+  color: #b1dddf;
+  vertical-align: middle;
+}
+@media (max-width: 1040px) {
+  .layer-controls button {
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px;
+  }
+  .branch-layout {
+    gap: 14px;
+  }
+}
+@media (max-width: 880px) {
+  nav {
+    gap: 4vw;
+  }
+  .branch-layout {
+    grid-template-columns: 100%;
+  }
+  .branch-intro {
+    justify-content: center;
+  }
+  .branch-side {
+    margin-top: 0;
+  }
+  .branch-list {
+    max-height: none;
+  }
+}
+@media (max-width: 640px) {
+  nav {
+    gap: 0;
+  }
+  nav button {
+    padding-inline: 1px;
+  }
+  .layer-controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .layer-controls button {
+    gap: 2px;
+    font-size: 13px;
+  }
+  .layer-controls b {
+    font-size: 13px;
+  }
+  .layer-controls select {
+    width: 100%;
+    grid-column: 1 / -1;
+    padding: 6px;
+  }
+  .branch-side {
+    padding: 14px;
+  }
+  #branchFilters button {
+    font-size: 13px;
+  }
+  .branch-list button {
+    flex-wrap: wrap;
+    font-size: 14px;
+    padding: 9px;
+  }
+  .branch-list button small {
+    font-size: 12px;
+  }
+  .branch-mode button {
+    padding: 8px 22px;
+  }
+  #branchCircle button small {
+    font-size: max(10px, 2.55cqw);
+  }
+}
+@media (max-width: 380px) {
+  nav {
+    font-size: 12px;
+  }
+  .layer-controls [data-layer='원국'] b {
+    letter-spacing: -1px;
+  }
+  .layer-controls button {
+    padding: 6px 1px;
+  }
+}

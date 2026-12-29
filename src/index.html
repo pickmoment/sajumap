@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; manifest-src 'self'; form-action 'none'; base-uri 'none'"
+  />
+  <title>사주맵 · 태양과 절기</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="manifest" href="./icons/app.webmanifest" />
+  <link rel="stylesheet" href="./styles/app.css" />
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <img width="42" height="42" src="./icons/sajumap.svg" alt="" />
+        사주맵
+      </div>
+      <nav aria-label="탐색">
+        <button data-view="map">태양 지도</button>
+        <button data-view="chart">원국과 운</button>
+        <button data-view="compare">두 사람 비교</button>
+        <button data-view="network">관계 지도</button>
+        <button data-view="course">명리학 강좌</button>
+        <button data-view="prompt">AI 질문</button>
+      </nav>
+      <button class="edit" id="open">
+        <span class="profile-action-label" id="profileAction">출생 정보</span>
+        <span id="who"></span>
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M3 13L14 2l4 4L7 17l-5 1z M12 4l4 4" />
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="top">
+      <div>
+        <div class="eyebrow" id="kicker"></div>
+        <div class="title-line">
+          <h1 id="title"></h1>
+          <button id="pageHelp" class="term-help" type="button">ⓘ 쉬운 설명</button>
+        </div>
+      </div>
+      <div class="datebox" id="datebox">
+        <div class="controls">
+          <button id="prev" aria-label="하루 전">‹</button>
+          <input id="date" aria-label="비교 날짜" type="date" required />
+          <input id="time" type="time" aria-label="비교 시각, 한국 표준시" required />
+          <button id="next" aria-label="하루 후">›</button>
+        </div>
+        <button id="today">오늘</button>
+      </div>
+    </div>
+    <div id="personalNotices">
+      <div id="possibilities" hidden>
+        <label>
+          출생 시각에 따라 원국이 달라집니다. 비교할 구간
+          <select id="interval"></select>
+        </label>
+      </div>
+      <div role="status" id="warning" hidden></div>
+    </div>
+    <aside id="practiceBar" hidden>
+      <button class="link" id="returnLesson">← 강의로 돌아가기</button>
+      <span></span>
+    </aside>
+    <section id="course" hidden>
+      <aside id="studySidebar" aria-label="강의 탐색">
+        <div class="row">
+          <div id="studyMeter"></div>
+          <button id="studyMenu" aria-expanded="false" aria-controls="studyCatalog">목차 · 사전</button>
+        </div>
+        <small id="studyWarning" hidden>브라우저 저장소를 쓸 수 없어 이 창에서만 진도가 유지돼요.</small>
+        <div id="studyCatalog">
+          <div class="study-tabs">
+            <button id="courseList" aria-controls="lessonIndex">강의 목록</button>
+            <button id="courseGlossary" aria-controls="studyWords">용어 사전</button>
+          </div>
+          <div id="lessonIndex"></div>
+          <div id="studyWords" hidden>
+            <input
+              id="searchTerms"
+              type="search"
+              aria-label="명리 용어 검색"
+              placeholder="용어 또는 뜻 검색"
+            />
+            <div id="lessonWords"></div>
+          </div>
+        </div>
+      </aside>
+      <article id="lessonBody" aria-labelledby="lessonName"></article>
+    </section>
+    <section id="map">
+      <div class="main-grid">
+        <div class="sky">
+          <div id="wheel"></div>
+          <div class="legend">
+            <span>
+              <b class="a"></b>
+              출생
+              <strong id="bdeg"></strong>
+            </span>
+            <span>
+              <b class="b"></b>
+              비교일
+              <strong id="ndeg"></strong>
+            </span>
+          </div>
+        </div>
+        <div class="side">
+          <div class="label">
+            24절기
+            <span id="period"></span>
+          </div>
+          <div class="termhead">
+            <h2 id="term"></h2>
+            <span id="termtype"></span>
+          </div>
+          <p id="termtext"></p>
+          <div class="progress"><div id="progress"></div></div>
+          <div id="boundaries"></div>
+          <hr />
+          <div class="row">
+            <h3>절기 전후의 간지</h3>
+            <button class="link" id="spring">입춘으로 이동 ↗</button>
+          </div>
+          <div id="switch"></div>
+          <div class="pair">
+            <button id="before">시작 1분 전</button>
+            <button id="after">절기 시작 시각</button>
+          </div>
+          <p class="fine" id="precision"></p>
+        </div>
+      </div>
+      <div class="strip">
+        <div class="row">
+          <label for="days">한 해 탐색</label>
+          <span id="daylabel"></span>
+        </div>
+        <input type="range" id="days" min="1" max="365" aria-label="비교 날짜를 하루씩 이동" />
+        <div class="ticks">
+          <span>1월</span>
+          <span>4월</span>
+          <span>7월</span>
+          <span>10월</span>
+          <span>12월 말</span>
+        </div>
+      </div>
+      <div class="sub-grid">
+        <article>
+          <div class="row">
+            <h2 id="skyname"></h2>
+            <span id="light"></span>
+          </div>
+          <div id="horizon"></div>
+          <div id="alt" class="row"></div>
+          <div class="row time-row">
+            <label for="hours">시각 이동</label>
+            <span id="hourlabel"></span>
+          </div>
+          <input type="range" min="0" max="1439" id="hours" />
+          <p id="clock"></p>
+        </article>
+        <article>
+          <h2>태양에서 사주까지</h2>
+          <details open>
+            <summary>01　황경은 어떻게 읽나요?</summary>
+            <p>
+              지구에서 본 태양의 길을 황도라고 해요. 춘분점을 0°로 삼아 황경이 15°씩 늘어날 때마다 절기가
+              바뀝니다. 지도는 시계 방향으로 읽어요.
+            </p>
+          </details>
+          <details>
+            <summary>02　월주는 언제 바뀌나요?</summary>
+            <p>
+              바깥 고리의 24절기 중 입춘·경칩 같은 12개 절에서 안쪽 고리의 월지가 바뀝니다. 우수·춘분
+              같은 중기에는 같은 월지가 이어져요. 월간은 연간과 월지로 정합니다.
+            </p>
+          </details>
+          <details>
+            <summary>03　하루와 두 시간은 어떻게 세나요?</summary>
+            <p>
+              일주는 60일 주기를 따릅니다. 시지는 하루를 두 시간씩 나누어 자시부터 해시까지 세고, 시간의
+              천간은 일간으로 정해요. 사주맵은 선택한 시계의 자정에 일주를 바꿉니다.
+            </p>
+          </details>
+          <details>
+            <summary>04　낮의 길이는 왜 달라지나요?</summary>
+            <p>
+              지구의 자전축이 공전면의 수직 방향에서 약 23.4° 기울어 있어요. 북반구의 한국에서는 하지
+              무렵에 해가 높이 뜨고 낮이 길어집니다. 해의 높이와 낮 길이는 위도에 따라서도 달라집니다.
+            </p>
+          </details>
+        </article>
+      </div>
+      <div class="map-actions">
+        <button class="cta" data-view="chart">원국과 외부운 한눈에 보기　→</button>
+        <button data-view="network">12지지 관계 지도 보기</button>
+        <button id="mapCommand">출생 황경과 사령 보기</button>
+      </div>
+    </section>
+    <section id="chart" hidden>
+      <div id="chartMode" role="group" aria-label="원국 보기 방식">
+        <button data-panel="overview" aria-pressed="true">통합표</button>
+        <button data-panel="structure">원국 구조</button>
+        <button data-panel="monthCommand">월지·사령</button>
+        <button data-panel="elementGuide">오행 원리</button>
+        <button type="button" id="toCalendar" aria-controls="monthGrid">달력 ↓</button>
+      </div>
+      <article id="overview" aria-label="원국과 외부운 통합표"></article>
+      <article class="section" id="structure" aria-labelledby="structureTitle" hidden></article>
+      <article
+        class="section month-command"
+        id="monthCommand"
+        aria-labelledby="commandTitle"
+        hidden
+      ></article>
+      <div class="sub-grid" id="elementGuide" hidden>
+        <article>
+          <h2>오행의 상생과 상극</h2>
+          <div id="cycle"></div>
+          <div class="legend">
+            <span>실선　상생</span>
+            <span>점선　상극</span>
+          </div>
+          <p class="fine">
+            오행 개수는 원국에 보이는 천간과 지지만 셉니다. 계절이나 지장간에 따른 힘의 차이는 반영하지
+            않습니다.
+          </p>
+        </article>
+        <article>
+          <h2>명리 규칙 읽기</h2>
+          <p>
+            생은 다른 오행을 키워 주는 관계이고, 극은 다른 오행을 제어하는 관계예요. 화살표는 돕거나
+            제어하는 쪽에서 출발해요.
+          </p>
+          <p>
+            통합표의 십성은 모두 금색으로 표시한 출생 일간을 기준으로 정합니다. 오행 관계가 같아도 음양의
+            조합에 따라 십성이 달라집니다.
+          </p>
+          <p>
+            지지 속에 숨은 천간을 지장간이라고 해요. 위에서부터 여기·중기·정기 순이고, 중기가 없는
+            자·묘·유는 가운데에 ‘—’를 표시해요. 지지를 누르면 대표 글자인 정기를 먼저 보여 줘요.
+          </p>
+          <p>
+            청록색 점선은 일간과 오행이 같은 지장간(통근)이나 천간에도 나타나는 지장간(투간)을 표시해요.
+            금색 마름모는 출생 시점의 사령을 가리켜요. 보라색 선은 선택한 관계에 해당하는 자리들을
+            연결해요.
+          </p>
+          <p>
+            이 분류는 전통적인 해석 체계입니다. 실제 사건이나 성격을 과학적으로 예측하는 근거로 쓸 수
+            없습니다.
+          </p>
+        </article>
+      </div>
+      <section id="flow" aria-labelledby="flowTitle">
+        <div class="row flow-heading">
+          <div class="title-line">
+            <h2 id="flowTitle" tabindex="-1">대운과 달력</h2>
+            <button class="term-help" id="flowHelp" type="button">ⓘ 쉬운 설명</button>
+          </div>
+          <button type="button" class="back-board">통합표 ↑</button>
+        </div>
+        <article>
+          <div class="row">
+            <h3>10년 단위 대운</h3>
+            <span id="luckstatus"></span>
+          </div>
+          <div id="luck"></div>
+          <p class="fine">
+            출생 시각에서 순행은 다음 절까지, 역행은 직전 절까지의 간격을 3일당 1년으로 환산합니다. 출생
+            정보에서 방향을 바꿀 수 있습니다.
+          </p>
+        </article>
+        <div class="month-grid" id="monthGrid">
+          <article>
+            <div class="row">
+              <button id="prevMonth" aria-label="이전 달">‹</button>
+              <h3 id="monthTitle" tabindex="-1"></h3>
+              <button id="nextMonth" aria-label="다음 달">›</button>
+            </div>
+            <div class="row filters">
+              <label for="filter">표시할 관계</label>
+              <select id="filter">
+                <option>전체</option>
+                <option>육합</option>
+                <option>충</option>
+                <option>해</option>
+                <option>파</option>
+                <option>재성</option>
+                <option>관성</option>
+                <option>식상</option>
+                <option>절기</option>
+              </select>
+            </div>
+            <div id="calendar"></div>
+            <p class="fine" id="matches"></p>
+            <p class="fine">날짜를 누르면 위 통합표의 외부운도 같은 시점으로 바뀌어요.</p>
+          </article>
+          <article>
+            <div class="row">
+              <h3 id="selectedDay" aria-live="polite"></h3>
+              <button type="button" class="back-board">통합표 ↑</button>
+            </div>
+            <small id="dayLunar"></small>
+            <div id="periods"></div>
+            <p id="dayLinks"></p>
+            <p id="season"></p>
+            <button class="link" data-view="map">태양 지도에서 확인 ↗</button>
+          </article>
+        </div>
+        <button class="cta onward" data-view="prompt">이 데이터로 AI 질문 만들기　→</button>
+      </section>
+    </section>
+    <section id="compare" hidden>
+      <div class="row compare-intro">
+        <p>
+          <span id="compareKey"></span>
+          두 사람 사이의 관계만 선으로 연결해요.
+        </p>
+        <div>
+          <button id="swapPeople">A ⇄ B 바꾸기</button>
+          <button id="addPersonA">＋ A 입력</button>
+          <button id="addPersonB">＋ B 입력</button>
+        </div>
+      </div>
+      <article id="pairBoard">
+        <div class="board-grid">
+          <section id="personA"></section>
+          <section id="personB"></section>
+          <svg class="board-wires" aria-hidden="true"></svg>
+        </div>
+        <div class="board-reading" id="pairReading" aria-live="polite"></div>
+      </article>
+      <p class="fine">
+        표 안의 십성은 각자의 일간을 기준으로 계산해요. 비교 대상은 이 화면에서만 바뀌며, 관계로 궁합
+        점수나 길흉을 정하지 않아요.
+      </p>
+    </section>
+    <section id="network" hidden>
+      <div class="row branch-intro">
+        <p>원 안의 선은 지지 사이의 관계예요. 글자나 관계 이름을 누르면 연결된 자리가 보여요.</p>
+        <div class="branch-mode" role="group" aria-label="관계 지도 모드">
+          <button data-mode="personal">내 사주</button>
+          <button data-mode="rules">관계 원리</button>
+        </div>
+      </div>
+      <div id="branchSources"></div>
+      <div class="branch-layout">
+        <div>
+          <div id="branchCircle"></div>
+          <div id="branchSolar"></div>
+        </div>
+        <article class="branch-side">
+          <div id="branchFilters" role="group" aria-label="관계 종류"></div>
+          <div id="branchResult" aria-live="polite"></div>
+        </article>
+      </div>
+      <details>
+        <summary>지도의 선과 계절은 어떻게 읽나요?</summary>
+        <p>
+          한 바퀴는 태양 황경 360°예요. 태양 지도와 같은 방향으로 춘분(0°)부터 시계 방향으로 읽어요. 각
+          지지의 자리는 해당 절기월의 가운데를 뜻해요. 출생·비교 시점의 실제 태양 위치는 바깥 눈금에 따로
+          표시해요.
+        </p>
+        <p>
+          이 지도에서는 원국의 지지(연지·월지·일지·시지)를 표시해요. 비교 시점에 해당하는
+          대운(10년)·세운(해)·월운(절기월)·일진(날)·시운(시각)을 더하거나 빼 보세요. 대운 방향은 한 번에
+          하나씩 적용해요.
+        </p>
+        <p>
+          켠 항목끼리 성립하는 지지 조합을 찾아요. 같은 조합이 여러 자리에서 나타나면 한데 모으고, 원국에
+          없던 조합은 ‘추가’로 표시해요. 삼합·방합·삼형은 세 글자가 모두 있어야 표시해요. 천간합은 원국
+          표에서 확인할 수 있어요.
+        </p>
+        <p>
+          ‘관계 원리’에서는 내 사주와 관계없이 전통적인 조합을 살펴볼 수 있어요. 연결선은 명리학의 분류를
+          나타내며 길흉을 판정하지 않아요.
+        </p>
+      </details>
+      <div class="map-actions">
+        <button data-view="map">같은 시점의 태양 지도 보기</button>
+        <button data-view="chart">원국 표 보기</button>
+      </div>
+    </section>
+    <section id="prompt" hidden>
+      <div class="sub-grid">
+        <article>
+          <h2>무엇이 궁금하세요?</h2>
+          <label>
+            주제
+            <select id="topic">
+              <option>오늘의 흐름</option>
+              <option>원국 종합 해석</option>
+              <option>일과 진로</option>
+              <option>관계</option>
+              <option>명리 공부</option>
+              <option>자유 질문</option>
+            </select>
+          </label>
+          <label>
+            설명 깊이
+            <select id="depth">
+              <option>쉽게</option>
+              <option>심층</option>
+            </select>
+          </label>
+          <p class="fine" id="natalNotice" hidden>
+            출생 원국과 구조·사령의 판단 근거를 포함해요. 비교 시점과 외부운은 제외해요.
+          </p>
+          <label class="check">
+            <input type="checkbox" id="include" />
+            비교 시각의 시주 포함
+          </label>
+          <label class="check">
+            <input type="checkbox" id="withLuck" />
+            비교일의 대운 포함
+          </label>
+          <label class="check">
+            <input type="checkbox" id="withStructure" />
+            원국 구조·사령과 판단 근거 포함
+          </label>
+          <label>
+            나의 질문
+            <textarea
+              id="question"
+              maxlength="1000"
+              rows="4"
+              placeholder="예) 이 날의 일진과 내 일간은 어떻게 연결되나요?"
+            ></textarea>
+          </label>
+          <p class="fine">
+            질문은 그대로 들어갑니다. 이름과 연락처 등 개인 정보는 적지 마세요. 날짜와 장소는 자동으로
+            넣지 않지만 원국 네 기둥으로 출생 시점을 유추할 수 있습니다.
+          </p>
+        </article>
+        <article>
+          <div class="row">
+            <h2>질문 미리보기</h2>
+            <span id="size"></span>
+          </div>
+          <textarea id="preview" aria-label="복사할 질문 원문" spellcheck="false"></textarea>
+          <button class="link" id="resetPrompt">생성한 원문으로 복원</button>
+          <p class="fine">
+            여기서 직접 수정할 수 있습니다. 날짜나 입력 조건을 바꾸면 질문이 다시 생성됩니다. 외부 AI로
+            자동 전송하지 않습니다.
+          </p>
+          <div class="pair">
+            <button id="download">텍스트 저장</button>
+            <button class="cta" id="copy">질문 복사</button>
+          </div>
+          <p role="status" id="copied"></p>
+        </article>
+      </div>
+    </section>
+    <footer id="personalFooter">
+      <span id="basis"></span>
+      <span>천문 시각은 근삿값입니다.</span>
+    </footer>
+  </main>
+  <dialog id="dialog" aria-labelledby="profileTitle">
+    <div class="row profile-title">
+      <h2 id="profileTitle">출생 정보</h2>
+      <button id="newProfile" type="button">＋ 새로 입력</button>
+      <button type="button" id="close" aria-label="닫기">×</button>
+    </div>
+    <div class="profile-layout">
+      <aside class="profile-book">
+        <h3>
+          저장 목록
+          <span id="profileCount"></span>
+        </h3>
+        <button id="bookToggle" type="button" aria-expanded="false" aria-controls="bookBody">
+          저장 목록 보기
+        </button>
+        <div id="bookBody">
+          <input
+            type="search"
+            id="profileSearch"
+            aria-label="출생 정보 검색"
+            placeholder="이름, 지역, 날짜로 검색"
+          />
+          <div id="profileList"></div>
+          <p class="fine">
+            저장한 정보는 이 브라우저에만 남아요. 다시 열면 개인 화면에 마지막으로 적용한 저장 정보가
+            표시돼요.
+          </p>
+        </div>
+      </aside>
+      <form id="profile" autocomplete="off">
+        <div class="row">
+          <h3 id="editLabel">정보 입력</h3>
+          <small id="rangeLabel"></small>
+        </div>
+        <label>
+          이름 또는 별칭
+          <input id="alias" maxlength="30" placeholder="목록에 저장할 때만 필요해요" />
+        </label>
+        <div class="profile-pair">
+          <label>
+            달력
+            <select id="calendarType">
+              <option>양력</option>
+              <option>음력</option>
+            </select>
+          </label>
+          <div id="solarFields">
+            <label>
+              출생일
+              <input type="date" id="birth" required />
+            </label>
+          </div>
+        </div>
+        <div id="lunarFields" hidden>
+          <div class="lunar-row">
+            <label>
+              음력 년
+              <input id="ly" type="number" required />
+            </label>
+            <label>
+              월
+              <input id="lm" type="number" min="1" max="12" required />
+            </label>
+            <label>
+              일
+              <input id="ld" type="number" min="1" max="30" required />
+            </label>
+          </div>
+          <label class="check">
+            <input id="leap" type="checkbox" />
+            윤달
+          </label>
+        </div>
+        <div class="profile-pair">
+          <label>
+            출생 시각
+            <input type="time" id="born" required />
+          </label>
+          <label>
+            기준 지역
+            <select id="place"></select>
+          </label>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="unknown" />
+          출생 시각을 모름
+        </label>
+        <div id="summerOptions" hidden>
+          <label class="check">
+            <input type="checkbox" id="summer" />
+            서머타임 기록 · 표준시로 1시간 빼기
+          </label>
+          <p class="fine" id="summerNote"></p>
+        </div>
+        <div class="profile-pair">
+          <label>
+            성별 (선택)
+            <select id="gender" aria-describedby="directionNote">
+              <option value="">미선택</option>
+              <option>남성</option>
+              <option>여성</option>
+            </select>
+          </label>
+          <label>
+            대운 방향
+            <select id="direction" aria-describedby="directionNote">
+              <option value="자동">자동 (전통 기준)</option>
+              <option>양방향 비교</option>
+              <option>순행</option>
+              <option>역행</option>
+            </select>
+          </label>
+        </div>
+        <small id="directionNote" aria-live="polite"></small>
+        <details class="direction-guide">
+          <summary>대운 방향이란?</summary>
+          <p>
+            태어난 달의 두 글자(월주)를 기준으로 10년마다 바뀌는 대운의 순서를 정해요. 예를 들어
+            정사월이면 순행은 무오 → 기미 → 경신, 역행은 병진 → 을묘 → 갑인이에요.
+          </p>
+          <p>
+            첫 대운이 시작되는 나이도 달라져요. 순행은 출생부터 다음 달이 시작되는 절기까지, 역행은 직전
+            달의 경계부터 출생까지의 시간을 재요. 3일을 1년으로 환산해요.
+          </p>
+          <p>
+            전통 기준은 연간(년주의 천간)이 양이면 남성 순행·여성 역행, 음이면 그 반대로 봐요. 양방향
+            비교를 선택하면 두 경우를 모두 살펴볼 수 있어요.
+          </p>
+        </details>
+        <label class="check">
+          <input type="checkbox" id="solar" checked />
+          일주와 시주에 진태양시 적용
+        </label>
+        <p class="fine">
+          출생과 비교 시각 모두 선택한 지역의 경도와 균시차로 보정해요. 날짜가 달라질 수 있어요.
+        </p>
+        <p class="fine profile-privacy">
+          저장한 정보는 이 브라우저에 암호화 없이 보관돼요. 공용 기기에서는 저장 없이 적용하세요.
+        </p>
+        <div class="profile-actions">
+          <button type="submit" id="applyOnly">저장 없이 적용</button>
+          <button type="submit" id="saveProfile" class="cta">저장하고 적용</button>
+        </div>
+      </form>
+    </div>
+    <p role="alert" id="profileError"></p>
+    <p role="status" id="bookStatus"></p>
+  </dialog>
+  <div id="hint" role="tooltip" hidden>
+    <b></b>
+    <span></span>
+  </div>
+  <script type="module" src="./main.js"></script>
+</html>

@@ -1,0 +1,128 @@
+<div id="sj-solar-map">
+  <style>
+    #sj-solar-map{container-type:inline-size;--ink:var(--foreground);--fine:color-mix(in srgb,var(--foreground) 26%,var(--background));--sea:var(--viz-series-1);--sun:var(--viz-series-2)}
+    #sj-solar-map .solar-layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:center;gap:18px}
+    #sj-solar-map .solar-wheel{display:block;width:100%;max-width:480px;margin:auto}
+    #sj-solar-map .solar-values{display:grid;gap:14px}
+    #sj-solar-map .solar-date{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+    #sj-solar-map .solar-value{font-size:1.45em;font-weight:500}
+    #sj-solar-map .solar-rows{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:10px 6px;text-align:center}
+    #sj-solar-map .solar-rows strong{font-weight:500}
+    #sj-solar-map .solar-current{background:color-mix(in srgb,var(--sea) 15%,var(--background));padding:5px 0;border-radius:5px}
+    #sj-solar-map .solar-line{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+    #sj-solar-map .solar-scrub{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin-top:10px}
+    @container(max-width:588px){
+      #sj-solar-map .solar-layout{grid-template-columns:1fr;gap:6px}
+      #sj-solar-map .solar-values{gap:7px}
+      #sj-solar-map .solar-rows{gap:5px 10px}
+    }
+  </style>
+  <h3>태양의 길과 사주의 열두 달</h3>
+  <div class="text-small text-muted">2026년 · 한국 표준시 · 지구에서 본 태양의 위치</div>
+  <div class="solar-layout">
+    <svg class="solar-wheel" role="img" aria-label="태양의 황도와 24절기, 열두 월지"></svg>
+    <div class="solar-values tabular-nums" aria-live="polite">
+      <div class="solar-date"><span class="solar-value" data-id="term"></span><span data-id="date"></span></div>
+      <div class="solar-line"><span>태양 황경</span><span class="solar-value" data-id="deg"></span></div>
+      <div class="solar-line text-small"><span>절기 구분</span><strong data-id="type"></strong></div>
+      <div class="solar-rows">
+        <span></span><span class="text-small text-muted">직전</span><span></span><span class="text-small text-muted">직후</span>
+        <span>연주</span><span data-id="py"></span><span data-id="ay"></span><strong data-id="ny"></strong>
+        <span>월주</span><span data-id="pm"></span><span data-id="am"></span><strong data-id="nm"></strong>
+      </div>
+      <div class="solar-line text-small"><span>다음 월주 변경</span><span data-id="next"></span></div>
+    </div>
+  </div>
+  <div class="solar-scrub">
+    <button class="btn" type="button" aria-label="이전 절기" data-id="prev"><i data-lucide="chevron-left" aria-hidden="true"></i></button>
+    <div>
+      <label for="sj-term-slider" class="solar-line text-small"><span>24절기 · 한 칸 15°</span><span data-id="pos" class="tabular-nums"></span></label>
+      <input class="form-range" id="sj-term-slider" type="range" min="0" max="23" value="2" step="1">
+    </div>
+    <button class="btn" type="button" aria-label="다음 절기" data-id="forward"><i data-lucide="chevron-right" aria-hidden="true"></i></button>
+  </div>
+</div>
+<script>
+(()=>{
+  const root=document.getElementById('sj-solar-map'),wheel=root.querySelector('svg.solar-wheel'),slider=root.querySelector('input');
+  const get=k=>root.querySelector('[data-id="'+k+'"]');
+  const terms='소한 대한 입춘 우수 경칩 춘분 청명 곡우 입하 소만 망종 하지 소서 대서 입추 처서 백로 추분 한로 상강 입동 소설 대설 동지'.split(' ');
+  const dates=[5,20,4,19,5,20,5,20,5,21,6,21,7,23,7,23,7,23,8,23,7,22,7,22];
+  const months='무자 기축 경인 신묘 임진 계사 갑오 을미 병신 정유 무술 기해 경자'.split(' ');
+  const angle=k=>(285+15*k)%360;
+  let idx=2;
+  function draw(){
+    const w=wheel.getBoundingClientRect().width;
+    if(w<1)return;
+    const c=w/2,r=c-20,s=w<365?11.5:w<415?12.5:14;
+    const pos=(a,d)=>[c+d*Math.sin(a*Math.PI/180),c-d*Math.cos(a*Math.PI/180)];
+    const ink='var(--ink)',fine='var(--fine)',sea='var(--sea)',sun='var(--sun)';
+    const mix=(color,amt)=>'color-mix(in srgb,'+color+' '+amt+'%,var(--background))';
+    const point=(a,d)=>pos(a,d).join(' ');
+    const textAt=(a,d,name,size,weight=400,color=ink)=>{
+      const [x,y]=pos(a,d);
+      return '<text x="'+x+'" y="'+y+'" text-anchor="middle" dy=".35em" fill="'+color+'" font-weight="'+weight+'" font-size="'+size+'">'+name+'</text>';
+    };
+    const circle=(x,y,rad,fill,stroke='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+fill+'" stroke="'+stroke+'"/>';
+    const path=(d,stroke,sw=1,fill='none')=>'<path d="'+d+'" stroke="'+stroke+'" stroke-width="'+sw+'" fill="'+fill+'"/>';
+    const arc=(a,b,d)=>'A '+d+' '+d+' 0 0 1 '+point(b,d);
+    const band=(a,b,lo,hi)=>'M '+point(a,hi)+' '+arc(a,b,hi)+' L '+point(b,lo)+' A '+lo+' '+lo+' 0 0 0 '+point(a,lo)+' Z';
+    const A=angle(idx),B=angle(idx-idx%2),large=w>=400;
+    let out=circle(c,c,.84*r,'none',fine);
+    out+=path(band(B,B+30,0.48*r,0.84*r),'none',0,mix(sea,11));
+    for(let i=0;i<12;i++){
+      const a=angle(i*2),active=a===B;
+      out+=path(band(a+0.55,a+29.45,r*.48,r*.72),'none',0,mix(sea,active?33:8));
+      out+=path('M '+point(a,.73*r)+' L '+point(a,.89*r),active?sea:fine,active?2:1.25);
+    }
+    for(let i=0;i<24;i++){
+      const a=angle(i),selected=i===idx;
+      if(i%2)out+=circle(...pos(a,.84*r),2.2,mix(ink,53));
+      if(selected){
+        const [x,y]=pos(a,r);
+        out+='<rect x="'+(x-s-4)+'" y="'+(y-s*.8)+'" width="'+(2*s+8)+'" height="'+s*1.6+'" rx="5" fill="'+mix(sun,24)+'"/>';
+      }
+      out+=textAt(a,r,terms[i],s,selected?700:i%2?400:500,selected?ink:i%2?mix(ink,76):ink);
+    }
+    out+=path('M '+c+' '+c+' L '+point(A,r*.455),sun,1.7);
+    out+=path('M '+point(A,r*.73)+' L '+point(A,r*.84),sun,1.7);
+    for(let i=0;i<12;i++){
+      const a=angle(2*i);
+      out+=textAt(a+15,r*.6,months[i+1][1]+'월',s,a===B?700:400);
+    }
+    const [x,y]=pos(A,r*.84),rad=large?8:6;
+    out+=circle(x,y,rad+4,mix(sun,23))+circle(x,y,rad,sun);
+    const e=r*.14;
+    out+=circle(c,c,e,mix(sea,25),sea);
+    out+='<g transform="rotate(23.4 '+c+' '+c+')">';
+    out+='<ellipse cx="'+c+'" cy="'+c+'" rx="'+e*.52+'" ry="'+e+'" fill="none" stroke="'+sea+'"/>';
+    out+=path('M '+(c-e)+' '+c+' h '+2*e+' M '+c+' '+(c-e*1.23)+' v '+2.46*e,sea);
+    out+='</g>';
+    out+=textAt((A+180)%360,r*.279,'지구',s);
+    wheel.setAttribute('viewBox','0 0 '+w+' '+w);
+    wheel.setAttribute('aria-label',terms[idx]+'의 태양 황경 '+A+'도, '+months[1+Math.floor(idx/2)][1]+'월. 바깥은 24절기, 안쪽은 월지');
+    wheel.innerHTML=out;
+  }
+  function update(i,save=false){
+    idx=Number.isInteger(i)&&i>=0&&i<24?i:2;
+    const m=1+Math.floor(idx/2),start=idx%2===0,n=(2*m)%24;
+    const data={term:terms[idx],date:m+'월 '+dates[idx]+'일',deg:angle(idx)+'°',type:idx===2?'절 · 연주와 월주 변경':start?'절 · 월주 변경':'중기 · 월주 유지',py:idx<=2?'을사':'병오',ny:idx<2?'을사':'병오',ay:idx===2?'→':'=',am:start?'→':'=',pm:months[m-Number(start)],nm:months[m],next:terms[n]+' · '+angle(n)+'°',pos:terms[idx]+'  '+(idx+1)+' / 24'};
+    for(const [k,v] of Object.entries(data))get(k).textContent=v;
+    get('ny').classList.toggle('solar-current',idx===2);
+    get('nm').classList.toggle('solar-current',start);
+    get('prev').disabled=idx===0;
+    get('forward').disabled=idx===23;
+    slider.value=idx;
+    slider.setAttribute('aria-valuetext',terms[idx]+' '+data.deg);
+    draw();
+    if(save)window.openai?.setWidgetState?.({modelContent:{year:2026,term:terms[idx],index:idx},privateContent:null}).catch(()=>{});
+  }
+  slider.addEventListener('input',()=>update(slider.valueAsNumber));
+  slider.addEventListener('change',()=>update(slider.valueAsNumber,true));
+  get('prev').addEventListener('click',()=>update(idx-1,true));
+  get('forward').addEventListener('click',()=>update(idx+1,true));
+  window.addEventListener('openai:set_globals',e=>{const state=e.detail?.globals?.widgetState;if(state!==undefined)update(state?.modelContent?.index)});
+  update(window.openai?.widgetState?.modelContent?.index);
+  new ResizeObserver(draw).observe(wheel);
+})();
+</script>

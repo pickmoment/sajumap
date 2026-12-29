@@ -1,0 +1,22 @@
+.birth-gem {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  margin: 0 7px 1px 3px;
+}
+button .birth-gem {
+  position: absolute;
+  right: 5px;
+  top: 6px;
+  margin: 0;
+}
+@media (max-width: 780px) {
+  button .birth-gem {
+    width: 4px;
+    height: 4px;
+    right: 3px;
+    top: 4px;
+  }
+}

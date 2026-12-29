@@ -1,0 +1,259 @@
+#dialog {
+  width: min(840px, 96%);
+  max-height: 94dvh;
+  padding: 20px 24px;
+}
+#who {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 230px;
+}
+#dialog.comparison-input {
+  width: min(510px, 96%);
+}
+.comparison-input .profile-layout {
+  display: block;
+}
+.comparison-input :is(.profile-book, #newProfile) {
+  display: none;
+}
+.comparison-input #editLabel {
+  font-size: 14px;
+}
+.profile-action-label {
+  white-space: nowrap;
+  color: var(--gold);
+}
+@media (max-width: 1130px) and (min-width: 881px) {
+  #who {
+    max-width: 140px;
+  }
+  nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 540px) {
+  #open #who {
+    max-width: 26vw;
+  }
+  #open svg {
+    display: none;
+  }
+}
+.profile-title {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 13px;
+  margin-bottom: 14px;
+}
+.profile-title h2 {
+  margin-right: auto;
+}
+.profile-title button {
+  font-size: 14px;
+  padding: 6px 11px;
+}
+#close {
+  font-size: 21px;
+  padding: 1px 12px;
+}
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: 24px;
+}
+.profile-layout h3 {
+  color: var(--gold);
+  word-break: break-all;
+}
+.profile-book {
+  padding: 14px;
+  background: #0d1828;
+  border-radius: 14px;
+}
+#profileCount {
+  font-size: 13px;
+  color: var(--aqua);
+}
+#bookToggle {
+  display: none;
+}
+#profileSearch {
+  width: 100%;
+  margin: 10px 0;
+  font-size: 14px;
+  padding: 8px;
+}
+#profileList {
+  display: grid;
+  gap: 9px;
+  max-height: min(54dvh, 460px);
+  overflow: auto;
+  font-size: 14px;
+  color: var(--dim);
+}
+.saved-profile {
+  min-width: 0;
+  background: #16263b;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+}
+.saved-profile[aria-current] {
+  border-color: var(--aqua);
+}
+.saved-profile[aria-current] strong::after {
+  content: ' · 적용 중';
+  font-size: 12px;
+  color: var(--aqua);
+  white-space: nowrap;
+}
+.saved-profile strong {
+  display: block;
+  color: var(--paper);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.saved-profile small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.saved-profile div {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.saved-profile button {
+  font-size: 13px;
+  padding: 5px 8px;
+  color: var(--paper);
+}
+.saved-profile button:first-child {
+  color: var(--aqua);
+}
+.saved-profile button:last-child {
+  color: #ffa993;
+  margin-left: auto;
+}
+#profile {
+  min-width: 0;
+}
+#profile label {
+  margin-top: 9px;
+  font-size: 14px;
+}
+#profile :is(input:not([type='checkbox']), select) {
+  margin-top: 4px;
+  padding: 7px 10px;
+  font-size: 14px;
+  max-width: 100%;
+}
+.profile-pair,
+.profile-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.profile-pair > * {
+  min-width: 0;
+}
+#profile .fine,
+#directionNote {
+  margin-top: 5px;
+  display: block;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.direction-guide {
+  padding: 6px 0;
+}
+.direction-guide summary {
+  font-size: 13px;
+  color: var(--aqua);
+}
+.profile-privacy {
+  padding-top: 8px;
+}
+.profile-actions {
+  margin-top: 14px;
+  gap: 7px;
+}
+#profile .profile-actions button {
+  margin: 0;
+  padding: 10px 4px;
+  font-size: 14px;
+}
+#bookStatus {
+  color: var(--aqua);
+}
+#profileError:empty,
+#bookStatus:empty {
+  display: none;
+}
+@media (max-width: 1050px) {
+  #who {
+    max-width: 175px;
+  }
+}
+@media (max-width: 720px) {
+  #dialog {
+    width: min(96%, 475px);
+    padding: 14px;
+  }
+  .profile-layout {
+    display: block;
+  }
+  .profile-book {
+    padding: 0;
+    background: transparent;
+    margin-bottom: 10px;
+  }
+  .profile-book h3 {
+    display: none;
+  }
+  #bookToggle {
+    display: block;
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    color: var(--aqua);
+  }
+  #bookToggle[aria-expanded='false'] + #bookBody {
+    display: none;
+  }
+  #profileList {
+    max-height: 34dvh;
+  }
+  .profile-title {
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+  #profile :is(input:not([type='checkbox']), select) {
+    padding: 7px 4px;
+  }
+  .profile-pair,
+  .profile-actions {
+    gap: 6px;
+  }
+  .profile-title h2 {
+    font-size: 18px;
+  }
+  #profile .profile-actions button {
+    font-size: 13px;
+  }
+  #who {
+    max-width: min(45vw, 220px);
+  }
+}
+@media (max-width: 375px) {
+  .profile-pair:has(#solarFields) {
+    grid-template-columns: 1fr;
+  }
+  #profile label {
+    margin-top: 6px;
+  }
+  .profile-title button {
+    font-size: 12px;
+  }
+}

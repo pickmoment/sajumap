@@ -1,0 +1,175 @@
+#chartMode {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 9px;
+  margin: 0 0 14px;
+}
+#chartMode button {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 15px;
+  background: transparent;
+  color: #b7c8dc;
+  border: 1px solid transparent;
+}
+#chartMode button[aria-pressed='true'] {
+  color: var(--aqua);
+  background: #15343f;
+  border-color: #3e737a;
+}
+#chartMode button:hover {
+  color: white;
+}
+#chart > .section,
+#chart > .sub-grid {
+  margin-top: 0;
+}
+.compare-intro {
+  margin: 0 0 14px;
+}
+.compare-intro p {
+  margin: 0;
+  font-size: 14px;
+}
+.compare-intro button {
+  font-size: 14px;
+  padding: 8px 12px;
+}
+#pairBoard {
+  --violet: #c7b4ff;
+  padding: clamp(12px, 2vw, 26px);
+}
+#pairBoard .board-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+.person-heading {
+  display: flex !important;
+  gap: 12px;
+  align-items: center;
+  border-radius: 10px;
+  padding: 6px 12px;
+  background: color-mix(in srgb, var(--group) 10%, #0a182a);
+}
+.person-heading b {
+  color: var(--group);
+  font-size: 19px;
+}
+.person-heading select {
+  width: 100%;
+  margin: 0;
+  min-width: 0;
+  color: var(--group);
+  font-size: 15px;
+  background: #102031;
+  padding: 8px 9px;
+}
+.person-meta {
+  margin: 10px 0 0;
+  color: var(--dim);
+  font-size: 13px;
+}
+.person-range {
+  font-size: 13px;
+  color: var(--dim);
+  margin-top: 8px;
+}
+.person-range select {
+  font-size: 13px;
+  max-width: 100%;
+}
+#pairReading .row b {
+  color: var(--aqua);
+}
+#pairReading .board-links {
+  margin-top: 14px;
+}
+#pairBoard section + section .birth-base {
+  border-color: var(--aqua);
+  background: #163039;
+}
+#pairBoard section + section .birth-base strong {
+  color: var(--aqua);
+}
+#pairBoard .board-cell[data-linked] {
+  background: #302943;
+  border-color: var(--violet);
+}
+nav {
+  gap: clamp(12px, 1.9vw, 28px);
+}
+@media (min-width: 1081px) {
+  .bar {
+    display: grid;
+    grid-template-columns: 1fr auto minmax(0, 1.7fr);
+    gap: 12px;
+  }
+  .bar .edit {
+    justify-self: end;
+    max-width: 100%;
+  }
+}
+@media (max-width: 1080px) {
+  .bar {
+    height: auto;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    gap: 9px;
+  }
+  nav {
+    width: 100%;
+    order: 3;
+    height: 46px;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 780px) {
+  #pairBoard .board-grid {
+    grid-template-columns: 100%;
+  }
+  .person-heading {
+    padding: 3px 6px;
+    gap: 6px;
+  }
+  .person-heading select {
+    font-size: 14px;
+    padding: 6px;
+  }
+  .person-meta {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  #pairReading {
+    font-size: 14px;
+  }
+  #chartMode {
+    gap: 2px;
+    justify-content: space-between;
+  }
+  #chartMode button {
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 580px) {
+  nav {
+    gap: 2px;
+    height: 46px;
+    font-size: clamp(11px, 3.35vw, 14px);
+    letter-spacing: -0.05em;
+  }
+  .compare-intro button {
+    font-size: 13px;
+  }
+  #chartMode button {
+    font-size: 12px;
+    padding: 7px 2px;
+  }
+}
+@media (max-width: 374px) {
+  #chartMode button {
+    font-size: 11px;
+    letter-spacing: -0.06em;
+  }
+}

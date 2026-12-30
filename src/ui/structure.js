@@ -127,9 +127,9 @@ function more(pillars, data) {
       roleList(pillars),
       '지지의 십성은 지장간 중 대표 글자인 정기를 기준으로 정해요. 특정 역할이 겉에 보이지 않을 때만 나머지 지장간도 찾아서 표시해요. 화살표를 누르면 통합표에서 확인할 수 있어요.',
     ) +
-    detail(26, '균형을 맞추려면 어떤 오행을 볼까요?', '용신 · ' + useful.label, usefulGuide(data)) +
+    detail(29, '균형을 맞추려면 어떤 오행을 볼까요?', '용신 · ' + useful.label, usefulGuide(data)) +
     detail(
-      25,
+      28,
       '월지로 격국을 어떻게 정하나요?',
       '격국 · ' + pattern.label,
       patternGuide(pillars, pattern),

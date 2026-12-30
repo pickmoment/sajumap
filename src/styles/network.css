@@ -21,6 +21,13 @@
   color: var(--on-accent);
   background: var(--gold);
 }
+#branchLabels {
+  width: fit-content;
+  margin: 0 auto;
+}
+#branchLabels button {
+  padding: 6px 14px;
+}
 .layer-controls {
   display: flex;
   gap: 9px;

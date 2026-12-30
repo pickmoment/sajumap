@@ -1,15 +1,16 @@
 import { basics } from './basics.js';
 import { roles } from './roles.js';
 import { application } from './application.js';
+import { cycles } from './cycles.js';
 
-export const lessons = [...basics, ...roles, ...application];
+export const lessons = [...basics, ...roles, ...cycles, ...application];
 export const parts = [
   ['자연과 시간의 원리', 1, 6],
   ['사주팔자의 구조와 계산', 7, 12],
   ['일간과 십성', 13, 19],
-  ['원국 종합 해석', 20, 27],
-  ['대운과 외부운', 28, 32],
-  ['현대인의 삶과 명리', 33, 36],
+  ['원국 종합 해석', 20, 30],
+  ['대운과 외부운', 31, 35],
+  ['현대인의 삶과 명리', 36, 39],
 ].map(([title, start, end], index) => ({
   number: index + 1,
   title,
@@ -17,15 +18,15 @@ export const parts = [
 }));
 
 export const routes = {
-  overview: ['통합표', 1, 4, 7, 8, 13, 14, 15, 16, 17, 18, 19, 28, 30, 31, 32],
+  overview: ['통합표', 1, 4, 7, 8, 13, 14, 15, 16, 17, 18, 19, 25, 27, 31, 33, 34, 35],
   map: ['태양 지도', 2, 3, 10, 11],
   elementGuide: ['오행 원리', 5, 6],
-  calendar: ['대운과 달력', 9, 29],
+  calendar: ['대운과 달력', 9, 32],
   monthCommand: ['월지·사령', 12, 20],
-  structure: ['원국 구조', 21, 22, 23, 25, 26, 27, 33, 34],
-  network: ['관계 지도', 24],
-  compare: ['두 사람 비교', 35],
-  prompt: ['AI 질문', 36],
+  structure: ['원국 구조', 21, 22, 23, 28, 29, 30, 36, 37],
+  network: ['관계 지도', 24, 26],
+  compare: ['두 사람 비교', 38],
+  prompt: ['AI 질문', 39],
 };
 export function routeFor(id) {
   return Object.keys(routes).find((k) => routes[k].includes(id));
@@ -50,7 +51,7 @@ export function searchTerms(query) {
 }
 
 // Learning progress belongs to this browser, independent of the birth profile.
-const key = 'sajumap.study.v1';
+const key = 'sajumap.study.v2';
 export function studyRecord(getStorage = () => window.localStorage) {
   const answers = new Map();
   let current = 1,
@@ -69,10 +70,18 @@ export function studyRecord(getStorage = () => window.localStorage) {
     return true;
   }
   try {
-    const data = JSON.parse(getStorage().getItem(key));
-    if (validId(data?.current)) current = data.current;
+    const storage = getStorage();
+    const raw = storage.getItem(key);
+    const data = JSON.parse(raw ?? storage.getItem('sajumap.study.v1'));
+    // v1 ended at lesson 36. Only the original lessons after 24 moved.
+    const restore = (id) => {
+      if (raw != null || id <= 24) return id;
+      return id <= 36 ? id + 3 : null;
+    };
+    const last = restore(data?.current);
+    if (validId(last)) current = last;
     for (const [id, list] of Object.entries(data?.answers ?? {}))
-      if (Array.isArray(list)) list.forEach((choice, q) => accept(+id, q, choice));
+      if (Array.isArray(list)) list.forEach((choice, q) => accept(restore(+id), q, choice));
   } catch {
     local = false;
   }

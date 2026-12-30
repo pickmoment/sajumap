@@ -54,6 +54,7 @@ export function lessonMarkup(unit) {
   const { id, title, question, sections, example, practice, takeaway, terms } = unit;
   const part = partOf(id);
   const target = routeFor(id);
+  const final = id === lessons.length;
   const explanation = ([heading, text]) => `<h3>${heading}</h3><p>${text}</p>`;
   return `<div class="row lesson-meta"><span>${part.number}부　${part.title}</span><span>${two(id)} / ${lessons.length}강</span></div>
     <h2 id="lessonName" tabindex="-1">${title}</h2>
@@ -65,10 +66,10 @@ export function lessonMarkup(unit) {
     <div class="lesson-case"><h3>사례로 이해하기</h3><p>${example}</p></div>
     <div id="coursePractice"><h3>직접 해 보기</h3><p>${practice}</p>
     <button id="courseGo">${routes[target][0]}에서 실습하기 ↗</button></div>
-    <details class="study-notes" ${id === 36 ? 'open' : ''}>
-      <summary>${id === 36 ? '나의 원국 보고서' : '실습 메모'}</summary>
-      ${id === 36 ? '<div id="studyReview"></div>' : ''}
-      <label>${id}강 기록<textarea id="studyText" rows="${id === 36 ? 8 : 4}" placeholder="${id === 36 ? '1. 원국에서 확인한 사실&#10;2. 적용한 명리 원리와 해석&#10;3. 내 경험으로 확인할 질문' : '관찰한 글자, 관계와 그 근거를 적어 보세요.'}"></textarea></label>
+    <details class="study-notes" ${final ? 'open' : ''}>
+      <summary>${final ? '나의 원국 보고서' : '실습 메모'}</summary>
+      ${final ? '<div id="studyReview"></div>' : ''}
+      <label>${id}강 기록<textarea id="studyText" rows="${final ? 8 : 4}" placeholder="${final ? '1. 원국에서 확인한 사실&#10;2. 적용한 명리 원리와 해석&#10;3. 내 경험으로 확인할 질문' : '관찰한 글자, 관계와 그 근거를 적어 보세요.'}"></textarea></label>
       <small>실습 메모는 출생 정보와 별개로 이 창에서만 유지돼요. 새로고침 전에 파일로 저장하세요.</small>
       <button class="link" id="saveNotes">전체 메모 저장 (.txt)</button>
     </details>
@@ -148,7 +149,7 @@ export function createCourse(startPractice) {
     $('lessonRetry').hidden = !unit.quiz.some((_, i) => record.choice(i) !== undefined);
     $('lessonResult').textContent = done
       ? record.count === lessons.length
-        ? '36강을 모두 마쳤어요. 목차에서 원하는 강의를 복습하세요.'
+        ? lessons.length + '강을 모두 마쳤어요. 목차에서 원하는 강의를 복습하세요.'
         : unit.id + '강을 마쳤어요.'
       : unit.quiz.some((item, i) => record.choice(i) === item.answer)
         ? '한 문제 더 맞히면 완료예요.'

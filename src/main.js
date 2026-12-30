@@ -2,10 +2,11 @@ import { $, set } from './ui/dom.js';
 import { bindHelp, pageHelp } from './ui/help.js';
 import { map } from './ui/map.js';
 import { createCourse } from './ui/course.js';
+import { lessons, parts } from './course/index.js';
 import { chart, showChartPanel } from './ui/chart.js';
 import { compare, setComparisonPerson } from './ui/compare.js';
 import { flow } from './ui/flow.js';
-import { network } from './ui/network.js';
+import { network, prepareStarPractice } from './ui/network.js';
 import { bindQuestion, question } from './ui/question.js';
 import { natalTopic } from './domain/prompt.js';
 import { bindProfile } from './ui/profile.js';
@@ -26,7 +27,11 @@ const views = {
   chart: ['FOUR PILLARS', '원국과 외부운', chart],
   compare: ['TWO PEOPLE', '두 사람 비교', (report) => compare(book, report.profile)],
   network: ['EARTHLY BRANCHES', '12지지 관계 지도', (report) => network(report, jump)],
-  course: ['6부 · 36강', '현대인을 위한 사주 명리학', (report) => course.render(report)],
+  course: [
+    `${parts.length}부 · ${lessons.length}강`,
+    '현대인을 위한 사주 명리학',
+    (report) => course.render(report),
+  ],
   prompt: ['AI PROMPT', 'AI 질문 만들기', question],
 };
 const book = profileBook();
@@ -131,6 +136,7 @@ bindHelp();
 bindQuestion(() => report);
 const course = createCourse((target, unit) => {
   if (target === 'prompt') $('topic').value = natalTopic;
+  if (unit.id === 26) prepareStarPractice();
   if (['map', 'network', 'compare', 'prompt'].includes(target)) show(target);
   else {
     show('chart');
@@ -141,6 +147,11 @@ const course = createCourse((target, unit) => {
   bar.hidden = false;
   $('practiceBar').querySelector('span').textContent = unit.id + '강 · ' + unit.practice;
   if (target === 'calendar') bar.scrollIntoView({ block: 'start' });
+  if (unit.id === 27) {
+    const summary = $('overview').querySelector('.star-summary');
+    summary.open = true;
+    summary.scrollIntoView({ block: 'start' });
+  }
   $('returnLesson').focus({ preventScroll: true });
 });
 $('returnLesson').onclick = () => {

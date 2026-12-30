@@ -1,6 +1,6 @@
 export const application = [
   {
-    id: 25,
+    id: 28,
     title: '격국이란 무엇인가',
     question: '태어난 달의 지지로 원국의 중심 주제를 어떻게 찾을까요?',
     sections: [
@@ -44,7 +44,7 @@ export const application = [
     ],
   },
   {
-    id: 26,
+    id: 29,
     title: '용신과 희신은 어떻게 정하는가',
     question: '원국의 균형이란 말은 어떤 기준을 썼을 때 의미가 있을까요?',
     sections: [
@@ -89,7 +89,7 @@ export const application = [
     ],
   },
   {
-    id: 27,
+    id: 30,
     title: '원국 종합 해석 실습',
     question: '글자와 점수, 전통 해석을 어떻게 연결해 읽을까요?',
     sections: [
@@ -137,7 +137,7 @@ export const application = [
     ],
   },
   {
-    id: 28,
+    id: 31,
     title: '명과 운의 차이',
     question: '비교 날짜를 바꾸었을 때 어떤 글자는 남고 어떤 글자는 바뀌나요?',
     sections: [
@@ -181,7 +181,7 @@ export const application = [
     ],
   },
   {
-    id: 29,
+    id: 32,
     title: '대운의 계산과 의미',
     question: '첫 대운은 언제 시작하고 어느 간지부터 움직이나요?',
     sections: [
@@ -225,7 +225,7 @@ export const application = [
     ],
   },
   {
-    id: 30,
+    id: 33,
     title: '세운과 월운',
     question: '한 해와 한 달의 간지는 정확히 언제 바뀌나요?',
     sections: [
@@ -269,7 +269,7 @@ export const application = [
     ],
   },
   {
-    id: 31,
+    id: 34,
     title: '일진과 시운',
     question: '같은 날 저녁 11시와 다음 날 자정에는 어떤 칸이 바뀔까요?',
     sections: [
@@ -317,7 +317,7 @@ export const application = [
     ],
   },
   {
-    id: 32,
+    id: 35,
     title: '원국과 외부운의 종합 해석',
     question: '여러 운의 칸을 보면서 근거가 섞이지 않도록 하려면 어떻게 할까요?',
     sections: [
@@ -365,7 +365,7 @@ export const application = [
     ],
   },
   {
-    id: 33,
+    id: 36,
     title: '직업과 커리어',
     question: '십성의 뜻을 실제 업무를 탐색하는 질문으로 바꾸려면 어떻게 할까요?',
     sections: [
@@ -413,7 +413,7 @@ export const application = [
     ],
   },
   {
-    id: 34,
+    id: 37,
     title: '돈과 경제활동',
     question: '재성을 읽은 뒤 생활 속 자원 관리를 어떻게 돌아볼 수 있을까요?',
     sections: [
@@ -457,7 +457,7 @@ export const application = [
     ],
   },
   {
-    id: 35,
+    id: 38,
     title: '인간관계와 궁합',
     question: '같은 두 일간을 비교해도 보는 방향에 따라 왜 결과가 달라질까요?',
     sections: [
@@ -505,7 +505,7 @@ export const application = [
     ],
   },
   {
-    id: 36,
+    id: 39,
     title: '내 사주를 스스로 해석하기',
     question: '지금까지 살펴본 계산을 근거 있는 보고서와 AI 질문으로 어떻게 정리할까요?',
     sections: [

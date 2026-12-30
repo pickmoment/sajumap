@@ -279,6 +279,30 @@
   color: var(--aqua);
   background: var(--aqua-soft);
 }
+.cycle-steps .lesson-options {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.cycle-steps .lesson-options button {
+  padding: 8px 2px;
+}
+.cycle-steps b,
+.cycle-steps button small {
+  display: block;
+}
+.cycle-steps button b {
+  font-size: 18px;
+  color: var(--gold);
+}
+.cycle-steps button small {
+  font-size: 11px;
+  margin-top: 4px;
+}
+@media (max-width: 580px) {
+  .cycle-steps .lesson-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
 .lab-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

@@ -11,8 +11,8 @@ const roles = {
   17: '편재 정재',
   18: '편관 정관',
   19: '편인 정인',
-  33: '식신 상관 편관 정관',
-  34: '편재 정재 식신 상관',
+  36: '식신 상관 편관 정관',
+  37: '편재 정재 식신 상관',
 };
 const groups = {
   4: '음양',
@@ -25,13 +25,13 @@ const groups = {
   22: '신강약',
   23: '천간합',
   24: '지지 관계',
-  26: '용신',
-  27: '종합 해석',
-  33: '일과 표현',
-  34: '생산과 관리',
-  36: '원국 보고서',
+  29: '용신',
+  30: '종합 해석',
+  36: '일과 표현',
+  37: '생산과 관리',
+  39: '원국 보고서',
 };
-const periods = { 28: 5, 30: 6, 31: 7, 32: 7 };
+const periods = { 31: 5, 33: 6, 34: 7, 35: 7 };
 const natal = [0, 1, 2, 3];
 const key = (i, field, k) => [i, field, k].filter((v) => v !== undefined).join('-');
 const describe = (i, field, p, k) =>
@@ -190,7 +190,7 @@ export function boardSteps(id, report, model) {
         slots,
       );
     }
-  } else if ([22, 26, 27, 36].includes(id)) {
+  } else if ([22, 29, 30, 39].includes(id)) {
     const support = s.support;
     const slots = ['stem', 'branch'].flatMap((f) => match(f, (_, i) => support.cells[3 - i][f].points));
     const score = s.strength.total;
@@ -209,7 +209,7 @@ export function boardSteps(id, report, model) {
     if (score !== undefined) {
       add('격국', s.pattern.label + ' · ' + s.pattern.reason, ['2-branch', '1-stem']);
       add('용신', s.useful.label + ' · ' + s.useful.reason, ['1-stem']);
-      if (id === 26) result.unshift(result.pop());
+      if (id === 29) result.unshift(result.pop());
     }
   } else if (id === 7 || id === 8) {
     const field = id === 7 ? 'stem' : 'branch';
@@ -274,7 +274,7 @@ export function mountStudyBoard(host, id, report) {
     const indices = ext === null ? natal : [...natal, ext];
     host.innerHTML = `<div class="row"><b>${ext !== null ? '원국과 외부운' : groups[id] || '출생 원국'}</b><small>${ext !== null ? report.at : '시주 · 일주 · 월주 · 년주'}</small></div>
     ${controls((s) => !s.wire || ext === null, '학습 항목')}
-    <div class="board-grid"><section>${table(model, indices, '강의 실습표', hidden)}</section><svg class="board-wires" aria-hidden="true"></svg></div>
+    <div class="board-grid"><section>${table(model, indices, '강의 실습표', hidden, false)}</section><svg class="board-wires" aria-hidden="true"></svg></div>
     ${ext !== null ? controls((s) => s.external === ext && s.wire, '원국과의 관계') : ''}
     <p class="lab-read" aria-live="polite"></p><small>칸을 누르면 해당 글자의 음양과 관계를 볼 수 있어요.${hidden ? ' 지지의 십성은 정기 기준이에요.' : ''}${ext !== null && !model.columns[4].pillar ? ' 대운 제외 · ' + model.columns[4].empty : ''}</small>`;
     const detail = host.querySelector('.lab-read');

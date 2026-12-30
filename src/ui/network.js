@@ -3,6 +3,7 @@ import { tip } from './help.js';
 import { $, deg } from './dom.js';
 import { glyph } from './pillars.js';
 import { branchCircle, palette, seasons } from './branch-circle.js';
+import { cycleGuide, cycleButton } from './branch-cycles.js';
 import {
   branchAngle,
   seasonFor,
@@ -18,6 +19,7 @@ import { scenario, directionPicker } from './direction.js';
 
 const enabled = new Set(['원국', '일진']);
 let mode = 'personal',
+  display = 'source',
   filter = '전체',
   selected = '',
   branch = '';
@@ -70,9 +72,12 @@ function inspector(links, items, examples, report) {
     const a = branchAngle(branch),
       start = (a + 345) % 360;
     const entries = items.filter((i) => i.branch === branch).map((i) => i.label + ' ' + i.pillar);
+    const natal = report.analysis.pillars;
+    const cycles = examples ? null : cycleGuide(natal[2].stem, natal[0].branch, branch);
     const t = terms(Number(report.date.slice(0, 4))).find((t) => t.angle === start);
     info = `<div class="branch-fact"><b>${glyph('branch', branch)} ${branch} · ${seasons[seasonFor(branch)]}</b>　${start}° ~ ${(a + 15) % 360}° 직전
     ${examples ? '' : `<p>${entries.join(' · ') || '선택한 항목에 이 글자가 없어요.'}</p>`}
+    ${cycles ? `<p>12운성 ${cycleButton(cycles.stage, branch)} · 12신살 ${cycleButton(cycles.star, branch)}</p>` : ''}
     <button class="link" data-term="${t.at}">${t.at.slice(0, 10)} ${t.name} 시작 시각으로 이동 →</button></div>`;
   } else if (chosen) {
     info = `<div class="branch-fact"><b style="color:${palette[category(chosen.kind)]}">${chosen.pair} · ${chosen.kind}</b><p>${explain(chosen)}</p></div>`;
@@ -95,6 +100,14 @@ function inspector(links, items, examples, report) {
       ? '위에서 원국이나 운을 켜 보세요.'
       : '이 조건에서 성립하는 관계가 없어요.';
   return header + info + `<div class="branch-list">${list || '<p>' + empty + '</p>'}</div>`;
+}
+
+export function prepareStarPractice() {
+  mode = 'personal';
+  display = 'star';
+  filter = '전체';
+  selected = branch = '';
+  enabled.add('원국');
 }
 
 export function network(report, jump) {
@@ -121,7 +134,19 @@ export function network(report, jump) {
           `<button ${c === '전체' ? '' : tip(c + '\n' + help[c])} data-category="${c}" aria-pressed="${filter === c}" style="--relation:${palette[c] ?? 'var(--gold)'}">${c === '전체' ? '' : `<i></i>`}${c}</button>`,
       )
       .join('');
-    $('branchCircle').innerHTML = branchCircle(report, items, links, selected, branch, examples);
+    $('branchLabels').hidden = examples;
+    host
+      .querySelectorAll('[data-label]')
+      .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.label === display)));
+    $('branchCircle').innerHTML = branchCircle(
+      report,
+      items,
+      links,
+      selected,
+      branch,
+      examples,
+      display,
+    );
     $('branchResult').innerHTML = inspector(links, items, examples, report);
     if (listOffset) host.querySelector('.branch-list').scrollTop = listOffset;
     const { now, birth, profile } = report;
@@ -144,6 +169,11 @@ export function network(report, jump) {
     const button = e.target.closest('button');
     if (!button) return;
     const d = button.dataset;
+    if (d.label) {
+      display = d.label;
+      render();
+      return;
+    }
     if (d.term) {
       if (mode === 'personal') enabled.add('월운');
       jump(d.term);

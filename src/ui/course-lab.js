@@ -8,9 +8,15 @@ import { colors, cycle, arc, line, polar, textAt } from './diagrams.js';
 import { pairLine } from './relations.js';
 import { godGuide } from './meaning.js';
 import { mountStudyBoard } from './course-board.js';
-import { seasonFor } from '../domain/network.js';
+import { seasonFor, sourceLayers } from '../domain/network.js';
 import { describePillar } from '../domain/myeong.js';
 import { glyph } from './pillars.js';
+import { stages, stars } from '../domain/branch-cycles.js';
+import { cycleGuide } from './branch-cycles.js';
+import { meanings } from '../cycle-meanings.js';
+import { specialStars } from '../domain/special-stars.js';
+import { starResult } from './special-stars.js';
+import { scenario } from './direction.js';
 
 function selectLab(host, labels, start, render) {
   host.innerHTML = `<div class="lesson-options">${labels.map((label, i) => `<button data-lab-index="${i}">${label}</button>`).join('')}</div><div class="lab-result" aria-live="polite"></div>`;
@@ -113,10 +119,10 @@ function clockLab(host, { profile, date, time }) {
 function phaseLab(host, id, { profile, command, structure }) {
   const chosen = structure.pattern.selected;
   const start = command.phases.findIndex((p) =>
-    id === 25 && chosen ? p.link.other.stem === chosen : p.possible,
+    id === 28 && chosen ? p.link.other.stem === chosen : p.possible,
   );
   host.innerHTML = `<b>월지 ${command.branch} · 절입 사이의 기간을 30으로 나눈 비율</b><div class="lab-phases">${command.phases.map((p) => `<i style="flex:${p.weight};background:${colors[p.link.other.element]}">${p.weight}</i>`).join('')}</div><div class="lab-note"></div>
-    <small>${commandSummary(command, !profile.time)}${id === 25 ? ' · ' + structure.pattern.label + (chosen ? ' / 격국 기준 ' + chosen : '') : ''}</small>`;
+    <small>${commandSummary(command, !profile.time)}${id === 28 ? ' · ' + structure.pattern.label + (chosen ? ' / 격국 기준 ' + chosen : '') : ''}</small>`;
   selectLab(
     host.querySelector('.lab-note'),
     command.phases.map((p) => p.name + ' ' + p.link.other.stem),
@@ -169,6 +175,45 @@ function partnerLab(host, { analysis }) {
       `<div class="lab-read">내가 보는 상대 · ${link.name}　${godGuide(link).keywords}<br>상대가 보는 나 · ${reverse.name}　${godGuide(reverse).keywords}</div>`
     );
   });
+}
+
+export function cycleSteps(report, key) {
+  const { pillars } = report.analysis;
+  const layers = sourceLayers(report, scenario.direction);
+  const items = layers.flatMap((layer) => layer.items);
+  const sequence = key === 'stage' ? stages : stars;
+  return Array.from(branches, (branch) => {
+    const entry = cycleGuide(pillars[2].stem, pillars[0].branch, branch)[key];
+    const positions = items.filter((item) => item.branch === branch).map((item) => item.label);
+    return { branch, entry, positions, order: sequence.indexOf(entry.name) };
+  }).sort((a, b) => a.order - b.order);
+}
+
+function cycleLab(host, report, key) {
+  const steps = cycleSteps(report, key);
+  const initial = steps.findIndex((step) => step.positions.includes('일지'));
+  const labels = steps.map(
+    ({ branch, entry, positions }) =>
+      `<b>${branch}</b>${entry.name}<small>${positions.join(' · ') || '—'}</small>`,
+  );
+  host.innerHTML = `<b>${steps[0].entry.basis}</b>
+    <div class="cycle-steps"></div>
+    <small>아래쪽은 원국과 비교 시점의 자리예요. ‘—’는 이 지지가 없는 경우예요.</small>`;
+  selectLab(host.querySelector('.cycle-steps'), labels, initial, (i) => {
+    const { branch, entry, positions } = steps[i];
+    return `<div class="lab-read"><b>${i + 1}번째 · ${branch} · ${entry.name}</b>${meanings[entry.name]}</div>
+      <small>${positions.join(' · ') || '원국과 현재 운에 없는 지지예요.'}</small>`;
+  });
+}
+
+function starLab(host, { analysis: { pillars } }) {
+  const rules = specialStars(pillars);
+  selectLab(
+    host,
+    rules.map((rule) => rule.name),
+    0,
+    (i) => starResult(rules[i], pillars),
+  );
 }
 
 // Reference rows include characters missing from the selected chart.
@@ -237,8 +282,10 @@ export function mountLab(host, id, report) {
   else if (id === 5 || id === 6) elementLab(host, report);
   else if (id === 9) sequenceLab(host, report);
   else if (id === 11) clockLab(host, report);
-  else if ([12, 20, 25].includes(id)) phaseLab(host, id, report);
-  else if (id === 29) luckLab(host, report);
-  else if (id === 35) partnerLab(host, report);
+  else if ([12, 20, 28].includes(id)) phaseLab(host, id, report);
+  else if (id === 25 || id === 26) cycleLab(host, report, id === 25 ? 'stage' : 'star');
+  else if (id === 27) starLab(host, report);
+  else if (id === 32) luckLab(host, report);
+  else if (id === 38) partnerLab(host, report);
   else mountStudyBoard(host, id, report);
 }

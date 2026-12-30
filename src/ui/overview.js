@@ -16,6 +16,8 @@ import { tip, termButton, polarityKey } from './help.js';
 import { lunarLabel } from '../domain/report.js';
 import { pairLine } from './relations.js';
 import { glyph } from './pillars.js';
+import { cycleRows } from './branch-cycles.js';
+import { starSummary } from './special-stars.js';
 import { scenario, directionPicker } from './direction.js';
 
 let expanded = false;
@@ -41,7 +43,7 @@ function cell(model, i, field, k) {
     ${hidden ? `<span><i class="hidden-glyph">${glyph('stem', s)}</i>${s}${element}</span>` : `<b>${glyph(field, s)}</b><span>${s} · ${element}</span>`}<strong>${name}</strong>${mark ? '<i class="birth-gem" aria-hidden="true"></i>' : ''}</button></td>`;
 }
 
-export function table(model, indices, caption, includeHidden = expanded) {
+export function table(model, indices, caption, includeHidden = expanded, includeCycles = true) {
   const cols = indices.map((i) => model.columns[i]);
   const head = cols
     .map(
@@ -62,6 +64,7 @@ export function table(model, indices, caption, includeHidden = expanded) {
   return `<table aria-label="${caption}"><thead><tr><td></td>${head}</tr></thead>
     <tbody>${row('stem', '천간')}<tr class="board-gap" aria-hidden="true"><td colspan="${indices.length + 1}"></td></tr>${row('branch', '지지')}</tbody>
     ${includeHidden ? '<tbody>' + hiddenLevels.map((level) => row('hidden', level)).join('') + '</tbody>' : ''}
+    ${includeCycles ? cycleRows(model, cols) : ''}
   </table>`;
 }
 
@@ -82,6 +85,7 @@ export function boardMarkup(report, model) {
       <svg class="board-wires" aria-hidden="true"></svg>
     </div>
     <div class="board-period">${expanded ? '<span>◆ ' + (profile.time ? '출생 사령' : '사령 후보') + ' · 지지 속 글자 중 출생 시점에 주도하는 기운</span>' : ''}${period}</div>
+    ${starSummary(report.analysis.pillars)}
     <div class="board-reading" aria-live="polite"></div>`;
 }
 

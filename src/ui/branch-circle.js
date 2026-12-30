@@ -2,6 +2,8 @@ import { branches, polarityOf } from '../domain/ganji.js';
 import { branchAngle, seasonFor, category, relationKey } from '../domain/network.js';
 import { polar, arc, textAt, line } from './diagrams.js';
 import { glyph } from './pillars.js';
+import { cycleGuide, cycleText } from './branch-cycles.js';
+import { tip } from './help.js';
 
 export const palette = {
   육합: 'var(--relation-six)',
@@ -67,7 +69,7 @@ export function drawRelation(link, opacity = 1, focus = false) {
   return `<path data-geometry="${kind}" d="${path}" stroke="${color}" opacity="${opacity}" stroke-width="${focus ? 4 : 2.8}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${dash}" fill="${fill}" fill-opacity=".14"/>`;
 }
 
-export function branchCircle(report, items, links, selected, branch, examples) {
+export function branchCircle(report, items, links, selected, branch, examples, display = 'source') {
   const focus = selected || branch;
   const important = (l) =>
     selected ? relationKey(l) === selected : branch ? l.pair.includes(branch) : false;
@@ -92,8 +94,26 @@ export function branchCircle(report, items, links, selected, branch, examples) {
         focus && !highlight ? 'muted' : '',
       ].join(' ');
       const source = names.length > 1 ? names[0] + ' +' + (names.length - 1) : names[0] || '';
-      return `<button type="button" data-node="${b}" data-tip="${b} · ${polarityOf('branch', b)} · ${seasons[seasonFor(b)]}\n열두 지지 중 하나예요. 절기월의 가운데를 기준으로 황경 ${branchAngle(b)}° 자리에 표시해요. ${names.length ? names.join('·') + '에 있는 글자예요.' : ''}" class="${cls}" aria-label="${b} ${polarityOf('branch', b)} ${names.join(' · ')} 관계 보기" aria-pressed="${branch === b}" style="left:${50 + x / 5}%;top:${50 + y / 5}%;--node:${seasonColor[seasonFor(b)]}">
-      <span><b>${glyph('branch', b)}</b> ${b}</span>${source ? `<small>${source}</small>` : ''}</button>`;
+      const natal = report.analysis.pillars;
+      const entry =
+        !examples && display !== 'source'
+          ? cycleGuide(natal[2].stem, natal[0].branch, b)[display]
+          : null;
+      const subtitle = entry ? entry.name : source;
+      const heading = `${b} · ${polarityOf('branch', b)} · ${seasons[seasonFor(b)]}`;
+      const description = entry
+        ? cycleText(entry)
+        : `열두 지지 중 하나예요. 절기월의 가운데를 기준으로 황경 ${branchAngle(b)}° 자리에 표시해요.`;
+      const help =
+        heading +
+        '\n' +
+        description +
+        (names.length ? '\n' + names.join('·') + '에 있는 글자예요.' : '');
+      const accessible = [heading, ...names, entry && entry.title + ' ' + entry.name, '관계 보기']
+        .filter(Boolean)
+        .join(' ');
+      return `<button type="button" data-node="${b}" ${tip(help)} class="${cls}" aria-label="${accessible}" aria-pressed="${branch === b}" style="left:${50 + x / 5}%;top:${50 + y / 5}%;--node:${seasonColor[seasonFor(b)]}">
+      <span><b>${glyph('branch', b)}</b> ${b}</span>${subtitle ? `<small>${subtitle}</small>` : ''}</button>`;
     })
     .join('');
   return `<svg viewBox="-250 -250 500 500" role="img" aria-label="12지지 관계 원. ${label}">${track(report.birth, report.now)}${shapes}</svg>${nodes}`;

@@ -4,20 +4,20 @@ import { polar, arc, textAt, line } from './diagrams.js';
 import { glyph } from './pillars.js';
 
 export const palette = {
-  육합: '#6bdfaa',
-  충: '#ff7e7c',
-  삼합: '#68d9ef',
-  방합: '#87b1ff',
-  형: '#ffab60',
-  파: '#c2a0ff',
-  해: '#ffe270',
+  육합: 'var(--relation-six)',
+  충: 'var(--relation-clash)',
+  삼합: 'var(--relation-three)',
+  방합: 'var(--relation-season)',
+  형: 'var(--relation-penalty)',
+  파: 'var(--relation-break)',
+  해: 'var(--relation-harm)',
 };
 export const seasons = ['봄', '여름', '가을', '겨울'];
-const seasonColor = ['#83dfb6', '#ff9f89', '#ffd08b', '#87bdff'];
+const seasonColor = ['var(--wood)', 'var(--fire)', 'var(--earth)', 'var(--water)'];
 const point = (b) => polar(branchAngle(b), 150);
 
 function track(birth, now) {
-  let out = '<circle r="183" fill="#0a1524" stroke="#344e68"/>';
+  let out = '<circle r="183" fill="var(--wheel-center)" stroke="var(--orbit)"/>';
   for (let i = 0; i < 4; i++) {
     const a = i * 90;
     out += `<path d="${arc(a - 44, 199, 88)}" stroke="${seasonColor[i]}" stroke-opacity=".14" stroke-width="28" fill="none"/>`;
@@ -26,13 +26,13 @@ function track(birth, now) {
     out += `<g transform="rotate(${rotate})">${textAt(a - rotate, 199, seasons[i] + ' ' + a + '°', 16, seasonColor[i])}</g>`;
   }
   for (let i = 0; i < 360; i += 5)
-    out += line(i, i % 15 ? 216 : 211, 221, i % 15 ? '#53667d' : '#b0bfd4', i % 15 ? 1 : 1.6);
+    out += line(i, i % 15 ? 216 : 211, 221, i % 15 ? 'var(--orbit)' : 'var(--axis)', i % 15 ? 1 : 1.6);
   for (let i = 0; i < 12; i++) {
-    out += line(i * 30 - 15, 180, 210, '#445b70');
-    out += line(i * 30, 25, 118, '#263448', 1, '2 7');
+    out += line(i * 30 - 15, 180, 210, 'var(--orbit)');
+    out += line(i * 30, 25, 118, 'var(--line)', 1, '2 7');
   }
-  out += `<path d="${arc(now.monthStart.angle, 215, 30)}" stroke="#ffd387" fill="none" stroke-width="3"/>
-    <g transform="translate(${polar(birth.longitude, 222)})"><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="#0c1f32" stroke="#8de3df" stroke-width="3"/></g>
+  out += `<path d="${arc(now.monthStart.angle, 215, 30)}" stroke="var(--gold)" fill="none" stroke-width="3"/>
+    <g transform="translate(${polar(birth.longitude, 222)})"><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" fill="var(--wheel-center)" stroke="var(--aqua)" stroke-width="3"/></g>
     <g transform="translate(${polar(now.longitude, 237)})"><circle r="11" fill="#ffce8040"/><circle r="6" fill="#ffe4a4" stroke="#ffbf63" stroke-width="2"/></g>`;
   return out;
 }

@@ -1,20 +1,10 @@
 * {
   box-sizing: border-box;
 }
-:root {
-  color-scheme: dark;
-  --bg: #0c1420;
-  --gold: #ffce80;
-  --aqua: #86dad8;
-  --dim: #a4b4cb;
-  --line: #2a394d;
-  --panel: #121f30;
-  --paper: #eff4ff;
-}
 body {
   margin: 0;
   color: var(--paper);
-  background: radial-gradient(ellipse at 22% 30%, #13263a, transparent 52%), var(--bg);
+  background: radial-gradient(ellipse at 22% 30%, var(--sky), transparent 52%), var(--bg);
   font:
     15px/1.65 'Malgun Gothic',
     sans-serif;
@@ -28,7 +18,7 @@ body {
 }
 header {
   border-bottom: 1px solid var(--line);
-  background: #0d1623;
+  background: var(--header);
 }
 .bar,
 .row,
@@ -65,10 +55,28 @@ footer,
     serif;
   letter-spacing: 0.04em;
   gap: 10px;
-  color: #fff1d3;
+  color: var(--brand);
 }
 .brand img {
   flex-shrink: 0;
+}
+.header-actions {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+  justify-content: flex-end;
+}
+#themeToggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  padding: 0;
+  color: var(--gold);
+}
+:root:not([data-theme='light']) .moon,
+:root[data-theme='light'] .sun {
+  display: none;
 }
 nav {
   align-self: stretch;
@@ -81,9 +89,9 @@ textarea {
   font: inherit;
   color: inherit;
   letter-spacing: inherit;
-  border: 1px solid #36475d;
+  border: 1px solid var(--outline);
   border-radius: 9px;
-  background: #152338;
+  background: var(--control);
   padding: 9px 14px;
   min-width: 0;
 }
@@ -93,7 +101,7 @@ button {
   transition: background 0.15s;
 }
 button:hover {
-  background: #223750;
+  background: var(--hover);
 }
 button:disabled {
   opacity: 0.4;
@@ -121,7 +129,7 @@ nav [aria-current] {
 .edit {
   gap: 10px;
   font-size: 13px;
-  color: #d6e2f2;
+  color: var(--strong);
   background: transparent;
 }
 .top {
@@ -169,10 +177,10 @@ h3 {
   font-size: 14px;
 }
 .controls {
-  border: 1px solid #394a60;
+  border: 1px solid var(--outline);
   border-radius: 10px;
   overflow: hidden;
-  background: #101e30;
+  background: var(--panel);
 }
 .controls > * {
   background: transparent;
@@ -232,12 +240,12 @@ svg {
   border-radius: 14px;
   padding: 4px 6px;
   line-height: 1.35;
-  color: #c1d1e7;
+  color: var(--body-text);
   white-space: nowrap;
 }
 #wheel .major {
   font-weight: 700;
-  color: #f4ecd9;
+  color: var(--brand);
 }
 #wheel button:hover,
 #wheel button.active {
@@ -248,7 +256,7 @@ svg {
   justify-content: center;
   gap: 26px;
   font-size: 14px;
-  color: #c4d1e5;
+  color: var(--body-text);
 }
 .legend b {
   display: inline-block;
@@ -275,7 +283,7 @@ article,
 .side,
 .strip {
   border: 1px solid var(--line);
-  background: linear-gradient(135deg, #17263a, #101b2b);
+  background: linear-gradient(135deg, var(--card-start), var(--card-end));
   border-radius: 20px;
   padding: clamp(18px, 2.3vw, 32px);
 }
@@ -296,17 +304,17 @@ article,
   font-size: 37px;
   line-height: 1.6;
   font-family: Batang, serif;
-  color: #ffe4b3;
+  color: var(--gold-text);
 }
 #termtype {
   color: var(--gold);
   font-size: 13px;
-  border: 1px solid #66563d;
+  border: 1px solid var(--gold-line);
   border-radius: 30px;
   padding: 2px 10px;
 }
 p {
-  color: #bfcee1;
+  color: var(--body-text);
   margin-top: 12px;
   line-height: 1.78;
 }
@@ -317,7 +325,7 @@ p {
 .progress {
   margin: 22px 0 10px;
   height: 5px;
-  background: #35435a;
+  background: var(--track);
   border-radius: 4px;
 }
 .progress div {
@@ -401,7 +409,7 @@ details:last-child {
 }
 summary {
   cursor: pointer;
-  color: #e2edff;
+  color: var(--paper);
   font-size: 15px;
 }
 details p {
@@ -441,21 +449,21 @@ footer {
 }
 #warning {
   border-left: 2px solid var(--gold);
-  color: #ffe1b1;
+  color: var(--gold-text);
   padding: 6px 14px;
   margin-bottom: 16px;
-  background: #362d2450;
+  background: var(--gold-soft);
 }
 dialog {
   width: min(430px, 94%);
   padding: 26px;
-  border: 1px solid #4c6077;
+  border: 1px solid var(--outline);
   border-radius: 22px;
   background: var(--panel);
   color: var(--paper);
 }
 dialog::backdrop {
-  background: #03070dbb;
+  background: var(--backdrop);
   backdrop-filter: blur(6px);
 }
 label:not(.check) {
@@ -491,8 +499,8 @@ textarea {
   margin: 16px 0;
   font-size: 14px;
   line-height: 1.7;
-  color: #d3e2f5;
-  background: #0c1522;
+  color: var(--strong);
+  background: var(--inset);
 }
 #prompt .pair {
   margin-top: 16px;
@@ -523,7 +531,7 @@ th {
 #daily,
 #relations {
   margin-top: 10px;
-  color: #ced9e9;
+  color: var(--strong);
 }
 #cycle {
   max-width: 320px;
@@ -585,6 +593,9 @@ th {
   .edit {
     font-size: 12px;
     padding: 8px;
+  }
+  #themeToggle {
+    width: 38px;
   }
   .datebox {
     width: 100%;

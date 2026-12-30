@@ -10,16 +10,16 @@
   font-weight: 500;
   padding: 8px 15px;
   background: transparent;
-  color: #b7c8dc;
+  color: var(--body-text);
   border: 1px solid transparent;
 }
 #chartMode button[aria-pressed='true'] {
   color: var(--aqua);
-  background: #15343f;
-  border-color: #3e737a;
+  background: var(--aqua-soft);
+  border-color: var(--aqua-line);
 }
 #chartMode button:hover {
-  color: white;
+  color: var(--paper);
 }
 #chart > .section,
 #chart > .sub-grid {
@@ -37,7 +37,6 @@
   padding: 8px 12px;
 }
 #pairBoard {
-  --violet: #c7b4ff;
   padding: clamp(12px, 2vw, 26px);
 }
 #pairBoard .board-grid {
@@ -50,7 +49,7 @@
   align-items: center;
   border-radius: 10px;
   padding: 6px 12px;
-  background: color-mix(in srgb, var(--group) 10%, #0a182a);
+  background: color-mix(in srgb, var(--group) 10%, var(--cell));
 }
 .person-heading b {
   color: var(--group);
@@ -62,7 +61,7 @@
   min-width: 0;
   color: var(--group);
   font-size: 15px;
-  background: #102031;
+  background: var(--panel);
   padding: 8px 9px;
 }
 .person-meta {
@@ -87,13 +86,13 @@
 }
 #pairBoard section + section .birth-base {
   border-color: var(--aqua);
-  background: #163039;
+  background: var(--aqua-soft);
 }
 #pairBoard section + section .birth-base strong {
   color: var(--aqua);
 }
 #pairBoard .board-cell[data-linked] {
-  background: #302943;
+  background: var(--violet-soft);
   border-color: var(--violet);
 }
 nav {
@@ -102,12 +101,8 @@ nav {
 @media (min-width: 1081px) {
   .bar {
     display: grid;
-    grid-template-columns: 1fr auto minmax(0, 1.7fr);
+    grid-template-columns: 1fr auto minmax(0, 2fr);
     gap: 12px;
-  }
-  .bar .edit {
-    justify-self: end;
-    max-width: 100%;
   }
 }
 @media (max-width: 1080px) {
@@ -116,6 +111,9 @@ nav {
     flex-wrap: wrap;
     padding-top: 12px;
     gap: 9px;
+  }
+  .header-actions {
+    flex: 1;
   }
   nav {
     width: 100%;

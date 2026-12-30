@@ -29,8 +29,8 @@
   #who {
     max-width: 140px;
   }
-  nav {
-    gap: 16px;
+  header nav {
+    gap: 14px;
   }
 }
 @media (max-width: 540px) {
@@ -68,7 +68,7 @@
 }
 .profile-book {
   padding: 14px;
-  background: #0d1828;
+  background: var(--inset);
   border-radius: 14px;
 }
 #profileCount {
@@ -94,7 +94,7 @@
 }
 .saved-profile {
   min-width: 0;
-  background: #16263b;
+  background: var(--control);
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 10px;
@@ -133,7 +133,7 @@
   color: var(--aqua);
 }
 .saved-profile button:last-child {
-  color: #ffa993;
+  color: var(--error);
   margin-left: auto;
 }
 #profile {

@@ -26,7 +26,7 @@ function selectLab(host, labels, start, render) {
 
 function dial(angle, caption) {
   const [x, y] = polar(angle, 90);
-  const circle = ['#82daba', '#ffa28b', '#dae1f8', '#87bafb']
+  const circle = [colors.목, colors.화, colors.금, colors.수]
     .map(
       (color, i) =>
         `<path d="${arc(i * 90 - 44, 90, 88)}" stroke="${color}" stroke-width="7" fill="none" opacity=".6"/>` +
@@ -34,10 +34,10 @@ function dial(angle, caption) {
     )
     .join('');
   return `<svg role="img" aria-label="${caption} 황경 ${angle}도" viewBox="-143 -134 286 268">
-  ${circle}${Array.from({ length: 24 }, (_, i) => line(i * 15, 73, 83, '#627a94')).join('')}
-  <circle r="52" fill="#142b40" stroke="#34516d"/>
-  ${textAt(0, 12, caption, 16, '#f4f6ff')}${textAt(180, 14, angle + '°', 15, '#ffce80')}
-  ${line(angle, 52, 90, '#ffe5ad', 1.5)}<circle cx="${x}" cy="${y}" r="15" fill="#ffcc7844"/><circle cx="${x}" cy="${y}" r="8" fill="#ffcf82" stroke="#ffecbb"/></svg>`;
+  ${circle}${Array.from({ length: 24 }, (_, i) => line(i * 15, 73, 83, 'var(--orbit)')).join('')}
+  <circle r="52" fill="var(--aqua-subtle)" stroke="var(--orbit)"/>
+  ${textAt(0, 12, caption, 16, 'var(--paper)')}${textAt(180, 14, angle + '°', 15, 'var(--gold)')}
+  ${line(angle, 52, 90, 'var(--gold-text)', 1.5)}<circle cx="${x}" cy="${y}" r="15" fill="#ffcc7844"/><circle cx="${x}" cy="${y}" r="8" fill="#ffcf82" stroke="#ffecbb"/></svg>`;
 }
 
 function seasonLab(host, id, { profile, observe, birth }) {

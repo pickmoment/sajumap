@@ -118,7 +118,7 @@ export function network(report, jump) {
     $('branchFilters').innerHTML = (examples ? categories : ['전체', ...categories])
       .map(
         (c) =>
-          `<button ${c === '전체' ? '' : tip(c + '\n' + help[c])} data-category="${c}" aria-pressed="${filter === c}" style="--relation:${palette[c] ?? '#ffce80'}">${c === '전체' ? '' : `<i></i>`}${c}</button>`,
+          `<button ${c === '전체' ? '' : tip(c + '\n' + help[c])} data-category="${c}" aria-pressed="${filter === c}" style="--relation:${palette[c] ?? 'var(--gold)'}">${c === '전체' ? '' : `<i></i>`}${c}</button>`,
       )
       .join('');
     $('branchCircle').innerHTML = branchCircle(report, items, links, selected, branch, examples);

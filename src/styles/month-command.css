@@ -109,7 +109,7 @@
   transform: translateX(-50%);
   font-size: 12px;
   background: var(--paper);
-  color: #0c1420;
+  color: var(--bg);
   font-weight: 700;
   border-radius: 4px;
   padding: 1px 7px;
@@ -142,12 +142,12 @@
   justify-content: center;
   gap: 4px;
   padding: 14px 6px;
-  background: #0c192a;
+  background: var(--inset);
   border-color: var(--line);
   font-weight: 500;
 }
 .phase-picker button:is([aria-pressed='true'], :hover) {
-  background: color-mix(in srgb, var(--tint) 9%, #0c192a);
+  background: color-mix(in srgb, var(--tint) 9%, var(--inset));
   border-color: var(--tint);
 }
 .phase-picker button[aria-pressed='true'] {

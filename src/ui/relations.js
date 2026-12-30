@@ -1,7 +1,7 @@
 import { glyph } from './pillars.js';
 import { colors } from './diagrams.js';
 import { godGuide, guideText } from './meaning.js';
-const tones = { 생: '#86dad8', 극: '#ffac87', 동일: '#c3b4ff' };
+const tones = { 생: 'var(--aqua)', 극: 'var(--control-arrow)', 동일: 'var(--violet)' };
 export function explain(link) {
   const guide = godGuide(link);
   return `<div class="relation-name"><b>${link.name}</b><span>${guide.keywords}</span></div>${guideText(guide)}`;

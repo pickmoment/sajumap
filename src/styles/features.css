@@ -25,7 +25,7 @@
   font-size: 14px;
 }
 #profileError {
-  color: #ffb098;
+  color: var(--error);
 }
 #possibilities {
   max-width: 480px;
@@ -51,22 +51,22 @@
   display: grid;
   text-align: center;
   gap: 4px;
-  background: #0d192a;
-  border: 1px solid #2d4055;
+  background: var(--inset);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 10px 0;
 }
 .timeline li[aria-current] {
   border-color: var(--gold);
   color: var(--gold);
-  background: #463a29;
+  background: var(--gold-selected);
 }
 .timeline li[aria-current] small {
   color: inherit;
 }
 .exact {
   padding-left: 22px;
-  color: #c4d5e7;
+  color: var(--body-text);
 }
 .month-grid {
   grid-template-columns: 1.55fr 1fr;
@@ -84,16 +84,16 @@
 }
 #calendar button[aria-pressed='true'] {
   border-color: var(--gold);
-  background: #483c29;
+  background: var(--gold-selected);
   color: var(--gold);
 }
 #calendar button[aria-pressed='true'] small {
   color: inherit;
 }
 #calendar button.faded:not([aria-pressed='true']) {
-  background: #111c2b;
+  background: var(--inset);
   border-color: transparent;
-  color: #8e9fb7;
+  color: var(--dim);
 }
 .filters {
   margin: 16px 0;

@@ -1,6 +1,12 @@
 import { $, deg } from './dom.js';
 import { shift } from '../domain/time.js';
-const colors = { 목: '#82daba', 화: '#ffa28b', 토: '#f6ce83', 금: '#dae1f8', 수: '#87bafb' };
+const colors = {
+  목: 'var(--wood)',
+  화: 'var(--fire)',
+  토: 'var(--earth)',
+  금: 'var(--metal)',
+  수: 'var(--water)',
+};
 const polar = (a, r) => [Math.sin((a * Math.PI) / 180) * r, -Math.cos((a * Math.PI) / 180) * r];
 const arc = (a, r, n) => 'M ' + polar(a, r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + polar(a + n, r);
 const textAt = (a, r, str, size, color) => {
@@ -49,7 +55,7 @@ function wheel(birth, now, terms) {
       y +
       '" r="' +
       (0.45 + (i % 5) * 0.18) +
-      '" fill="#b6dafa" opacity="' +
+      '" fill="var(--star)" opacity="' +
       (0.18 + (i % 6) * 0.09) +
       '"/>';
   }
@@ -57,7 +63,7 @@ function wheel(birth, now, terms) {
     s +=
       '<circle r="' +
       r +
-      '" fill="none" stroke="#52708a" stroke-opacity=".56" stroke-dasharray="' +
+      '" fill="none" stroke="var(--orbit)" stroke-opacity=".56" stroke-dasharray="' +
       (r === 100 ? '2 6' : 'none') +
       '"/>';
   for (let i = 0; i < 360; i++)
@@ -65,7 +71,7 @@ function wheel(birth, now, terms) {
       i,
       i % 15 ? (i % 5 ? 222 : 218) : 211,
       226,
-      i % 15 ? '#58728b' : '#deb978',
+      i % 15 ? 'var(--orbit)' : 'var(--gold)',
       i % 15 ? 0.7 : 1.5,
     );
   const branches = '묘진사오미신유술해자축인';
@@ -77,18 +83,20 @@ function wheel(birth, now, terms) {
       arc(a - 14.55, 163, 29.1) +
       '" fill="none" stroke="' +
       (active
-        ? '#735739'
-        : ['#20413e', '#4a3037', '#423e43', '#223b59'][Math.floor(((i + 1) % 12) / 3)]) +
+        ? 'var(--active-month)'
+        : ['var(--spring)', 'var(--summer)', 'var(--autumn)', 'var(--winter)'][
+            Math.floor(((i + 1) % 12) / 3)
+          ]) +
       '" stroke-width="32"/>';
-    s += textAt(a, 163, branches[i] + '월', 18, active ? '#ffe1a2' : '#e5ecf6');
+    s += textAt(a, 163, branches[i] + '월', 18, active ? 'var(--gold-text)' : 'var(--paper)');
     s += line(a - 15, 183, 207, '#7690a8');
   }
-  for (let i = 0; i < 4; i++) s += textAt(i * 90, 121, i * 90 + '°', 16, '#9ab6cc');
+  for (let i = 0; i < 4; i++) s += textAt(i * 90, 121, i * 90 + '°', 16, 'var(--dim)');
   for (let i = 0; i < 2; i++) {
     const a = (i ? now : birth).longitude,
       r = i ? 209 : 191;
-    s += line(a, 58, 105, i ? '#ffd383' : '#84dedb', 1.5, i ? '' : '4 4');
-    s += line(a, 181, r, i ? '#ffd383' : '#84dedb', 2);
+    s += line(a, 58, 105, i ? 'var(--gold)' : 'var(--aqua)', 1.5, i ? '' : '4 4');
+    s += line(a, 181, r, i ? 'var(--gold)' : 'var(--aqua)', 2);
     const [x, y] = polar(a, r);
     s +=
       '<g transform="translate(' +
@@ -98,7 +106,7 @@ function wheel(birth, now, terms) {
       ')">' +
       (i
         ? '<circle r="31" fill="url(#glow)"/><circle r="9" fill="#fff3c9"/>'
-        : '<rect x="-6.5" y="-6.5" width="13" height="13" transform="rotate(45)" fill="#123244" stroke="#8be5dd" stroke-width="3"/>') +
+        : '<rect x="-6.5" y="-6.5" width="13" height="13" transform="rotate(45)" fill="var(--wheel-center)" stroke="var(--aqua)" stroke-width="3"/>') +
       '</g>';
   }
   s +=
@@ -148,7 +156,7 @@ function cycle(counts, host = $('cycle'), prefix = 'arrow') {
   const el = Object.keys(colors);
   let s =
     '<svg viewBox="-161 -146 322 284" role="img" aria-label="오행별 개수. 상생은 목화토금수, 상극은 목토수화금 순환"><defs>';
-  ['#8ad8d0', '#e0ad83'].forEach(
+  ['var(--aqua)', 'var(--control-arrow)'].forEach(
     (color, i) =>
       (s +=
         '<marker id="' +
@@ -176,7 +184,7 @@ function cycle(counts, host = $('cycle'), prefix = 'arrow') {
         ' ' +
         (v - 36 * dy) +
         '" stroke="' +
-        (k === 1 ? '#8ad8d0' : '#e0ad83') +
+        (k === 1 ? 'var(--aqua)' : 'var(--control-arrow)') +
         '" stroke-dasharray="' +
         (k === 1 ? 'none' : '5 4') +
         '" stroke-width="1.5" marker-end="url(#' +
@@ -191,7 +199,7 @@ function cycle(counts, host = $('cycle'), prefix = 'arrow') {
       x +
       '" cy="' +
       y +
-      '" r="28" fill="#0d1726" stroke="' +
+      '" r="28" fill="var(--inset)" stroke="' +
       colors[e] +
       '"/>' +
       textAt(i * 72, 111, e + ' ' + counts[e], 16, colors[e]);
@@ -223,7 +231,7 @@ function horizon(now, read) {
     '<defs><clipPath id="above"><rect width="480" height="96"/></clipPath><linearGradient id="day" x2="0" y2="1"><stop stop-color="#ffb35b" stop-opacity=".35"/><stop offset="1" stop-color="#ffb35b" stop-opacity=".02"/></linearGradient></defs>';
   const curve = 'M' + coords.join(' L');
   s +=
-    '<rect width="480" y="96" height="81" fill="#0d192b"/><path d="' +
+    '<rect width="480" y="96" height="81" fill="var(--night)"/><path d="' +
     curve +
     '" stroke="#6e93bd" stroke-width="2" stroke-dasharray="4 4" fill="none"/>';
   s +=
@@ -231,25 +239,25 @@ function horizon(now, read) {
     curve +
     'Z" fill="url(#day)"/><path d="' +
     curve +
-    '" stroke="#ffcf81" stroke-width="2.5" fill="none"/></g>';
+    '" stroke="var(--gold)" stroke-width="2.5" fill="none"/></g>';
   s +=
-    '<path d="M0 96H480" stroke="#b4c7db"/><path d="M' +
+    '<path d="M0 96H480" stroke="var(--axis)"/><path d="M' +
     a +
     ' 96v78 M' +
     b +
-    ' 96v78" stroke="#a1bac9" stroke-dasharray="3 5"/>';
+    ' 96v78" stroke="var(--axis)" stroke-dasharray="3 5"/>';
   s +=
     '<path d="M' +
     p +
-    ' 10v166" stroke="#b0d0e6" opacity=".6"/><circle cx="' +
+    ' 10v166" stroke="var(--axis)" opacity=".6"/><circle cx="' +
     p +
     '" cy="' +
     y(now.altitude) +
     '" r="7" fill="' +
-    (now.altitude < 0 ? '#adc7ff' : '#ffce80') +
+    (now.altitude < 0 ? 'var(--water)' : 'var(--gold)') +
     '"/>';
   s +=
-    '<g font-size="16" fill="#ccdaeb"><text x="6" y="86">지평선 0°</text><text x="6" y="198">0시</text><text x="240" y="198" text-anchor="middle">12시</text><text x="474" y="198" text-anchor="end">24시</text></g></svg>';
+    '<g font-size="16" fill="var(--body-text)"><text x="6" y="86">지평선 0°</text><text x="6" y="198">0시</text><text x="240" y="198" text-anchor="middle">12시</text><text x="474" y="198" text-anchor="end">24시</text></g></svg>';
   $('horizon').innerHTML = s;
 }
 export { colors, wheel, cycle, horizon, polar, arc, textAt, line };

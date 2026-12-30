@@ -5,10 +5,10 @@
   max-height: calc(100dvh - 20px);
   overflow: auto;
   border-radius: 12px;
-  border: 1px solid #55758e;
+  border: 1px solid var(--outline);
   padding: 12px 15px;
-  background: #182b40;
-  box-shadow: 0 8px 28px #050b16a8;
+  background: var(--tooltip);
+  box-shadow: 0 8px 28px var(--shadow);
   font-size: 14px;
   line-height: 1.6;
 
@@ -44,8 +44,8 @@ button.term-help:hover {
 #pageHelp,
 #flowHelp {
   text-decoration: none;
-  background: #172c3e;
-  border: 1px solid #335267;
+  background: var(--aqua-subtle);
+  border: 1px solid var(--aqua-outline);
   color: var(--aqua);
   font-size: 13px;
   padding: 4px 10px;
@@ -63,13 +63,13 @@ button.term-help:hover {
   margin-right: 9px;
 }
 .meaning-text p + p {
-  color: #b0bfd5;
+  color: var(--body-text);
   font-size: 13px;
 }
 .board-guide {
   margin-top: 12px;
   border-left: 3px solid var(--violet);
-  background: #1d263b;
+  background: var(--violet-soft);
   padding: 10px 14px;
   border-radius: 0 10px 10px 0;
   font-size: 14px;
@@ -83,15 +83,15 @@ button.term-help:hover {
 }
 .board-guide.hidden-guide {
   --violet: var(--aqua);
-  background: #132d37;
+  background: var(--aqua-subtle);
 }
 .board-links [data-match-slot][aria-pressed='true'] {
-  background: #13343f;
+  background: var(--aqua-soft);
   color: var(--aqua);
   border-color: var(--aqua);
 }
 .board-cell[data-echo='chosen'] {
-  background: #13404d;
+  background: var(--aqua-selected);
   outline-width: 2px;
 }
 .board-reading .meaning-text p {

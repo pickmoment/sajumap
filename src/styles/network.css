@@ -5,7 +5,7 @@
 .branch-mode {
   display: flex;
   gap: 3px;
-  background: #0a1320;
+  background: var(--inset);
   border: 1px solid var(--line);
   padding: 4px;
   border-radius: 12px;
@@ -18,7 +18,7 @@
   padding: 7px 18px;
 }
 .branch-mode [aria-pressed='true'] {
-  color: #192536;
+  color: var(--on-accent);
   background: var(--gold);
 }
 .layer-controls {
@@ -33,7 +33,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  background: #101d2d;
+  background: var(--panel);
   color: var(--dim);
   font-size: 14px;
   font-weight: 400;
@@ -47,8 +47,8 @@
   margin-right: 6px;
 }
 .layer-controls button[aria-pressed='true'] {
-  border-color: #509997;
-  background: #15343f;
+  border-color: var(--aqua-line);
+  background: var(--aqua-soft);
   color: var(--aqua);
 }
 .layer-controls button[aria-pressed='true'] span::before {
@@ -69,7 +69,7 @@
 .example-label {
   padding: 12px 16px;
   border-left: 2px solid var(--aqua);
-  background: #142a37;
+  background: var(--aqua-subtle);
 }
 .branch-layout {
   display: grid;
@@ -94,16 +94,16 @@
   height: 11.25%;
   padding: 0;
   border-radius: 28%;
-  border: 1px solid #35465a;
-  background: #122135;
-  color: #9caec4;
+  border: 1px solid var(--outline);
+  background: var(--panel);
+  color: var(--dim);
   line-height: 1.15;
   font-size: 3cqw;
   font-weight: 500;
   white-space: nowrap;
 }
 #branchCircle button.present {
-  background: #1c3244;
+  background: var(--node-bg);
   color: var(--node);
   border-color: var(--node);
 }
@@ -111,13 +111,13 @@
 #branchCircle button:hover {
   border-color: var(--node);
   color: var(--node);
-  background: #21394d;
+  background: var(--hover);
   box-shadow: 0 0 0 2px var(--node);
 }
 #branchCircle button.muted {
-  color: #92a2b7;
-  border-color: #415368;
-  background: #112134;
+  color: var(--dim);
+  border-color: var(--outline);
+  background: var(--panel);
 }
 #branchCircle button[aria-pressed='true'] {
   background: #fae0af;
@@ -133,7 +133,7 @@
 #branchCircle button small {
   display: block;
   font-size: 2.55cqw;
-  color: #ebf4ff;
+  color: var(--paper);
 }
 #branchCircle button[aria-pressed='true'] small {
   color: inherit;
@@ -158,8 +158,8 @@
 #branchFilters button {
   padding: 8px 0;
   font-size: 14px;
-  color: #e0e8f7;
-  background: #0e1c2d;
+  color: var(--paper);
+  background: var(--panel);
 }
 #branchFilters i {
   display: inline-block;
@@ -174,7 +174,7 @@
 .branch-list button[aria-pressed='true'] {
   border-color: var(--relation);
   color: var(--relation);
-  background: color-mix(in srgb, var(--relation) 9%, #0c1828);
+  background: color-mix(in srgb, var(--relation) 9%, var(--inset));
 }
 #branchFilters button:hover,
 .branch-list button:hover {
@@ -194,7 +194,7 @@
 }
 .branch-fact {
   padding: 12px 16px;
-  background: #0b1626;
+  background: var(--inset);
   border-radius: 12px;
 }
 .branch-fact b {
@@ -217,14 +217,14 @@
   gap: 8px;
   border: 1px solid transparent;
   color: var(--relation);
-  background: #0d1929;
+  background: var(--inset);
   font-weight: 500;
   padding: 11px 12px;
   font-size: 15px;
 }
 .branch-list button small {
   text-align: right;
-  color: #c2cfe2;
+  color: var(--body-text);
 }
 .branch-list button span {
   flex: none;
@@ -232,10 +232,10 @@
 .branch-list em {
   font: 500 11px sans-serif;
   margin-left: 6px;
-  border: 1px solid #517181;
+  border: 1px solid var(--aqua-line);
   border-radius: 6px;
   padding: 2px 5px;
-  color: #b1dddf;
+  color: var(--aqua);
   vertical-align: middle;
 }
 @media (max-width: 1040px) {

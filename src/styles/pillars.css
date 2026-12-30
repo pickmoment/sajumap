@@ -16,7 +16,7 @@
 }
 .stem-node span {
   font-size: 13px;
-  color: #ced9e9;
+  color: var(--strong);
   margin-left: 6px;
 }
 .flow-rule {

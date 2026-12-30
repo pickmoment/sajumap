@@ -7,9 +7,11 @@ const web = read('dist/index.html'),
 const program = read('dist/assets/app.js'),
   css = read('dist/assets/theme.css');
 assert.ok(web.includes('./assets/app.js?') && web.includes('./assets/theme.css?'));
-assert.ok(offline.includes('<script>' + program + '</script>'));
+for (const script of [program, read('dist/assets/theme.js')]) {
+  assert.ok(offline.includes('<script>' + script + '</script>'));
+  assert.ok(offline.includes('sha256-' + createHash('sha256').update(script).digest('base64')));
+}
 assert.ok(offline.includes('<style>' + css + '</style>'));
-assert.ok(offline.includes('sha256-' + createHash('sha256').update(program).digest('base64')));
 assert.doesNotMatch(offline, /<(?:script|link|img) [^>]*(?:src|href)=(?!"data:image\/)/);
 const bytes = (name) => readFileSync(new URL('../' + name, import.meta.url));
 const manifest = JSON.parse(read('dist/icons/app.webmanifest'));

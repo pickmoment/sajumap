@@ -8,7 +8,7 @@
   margin-bottom: 22px;
   border-bottom: 1px solid var(--line);
   padding-bottom: 14px;
-  color: #cfdaea;
+  color: var(--strong);
   font-size: 14px;
   line-height: 1.75;
 }
@@ -37,7 +37,7 @@
   gap: 9px 20px;
   padding: 16px 20px;
   border-radius: 12px;
-  background: #0d1828;
+  background: var(--inset);
 }
 .natal-reading dd {
   margin: 0;
@@ -87,7 +87,7 @@
   display: grid;
   width: 100%;
   padding: 8px 0;
-  background: #0e1929;
+  background: var(--inset);
   color: var(--dim);
   font-weight: 400;
   font-size: 13px;
@@ -101,11 +101,11 @@
 }
 .structure-grid button.helps {
   color: var(--aqua);
-  background: #15343c;
+  background: var(--aqua-soft);
 }
 .structure-grid button.base-cell {
   color: var(--gold);
-  background: #382e24;
+  background: var(--gold-soft);
 }
 .structure-grid button[data-column]:hover {
   border-color: var(--dim);
@@ -120,7 +120,7 @@
   border-radius: 10px;
 }
 .cell-info {
-  color: #c4d5e7;
+  color: var(--body-text);
   font-size: 14px;
   min-height: 3.5em;
   line-height: 1.7;
@@ -129,7 +129,7 @@
   margin-right: 6px;
 }
 .score-guide {
-  background: #0d1828;
+  background: var(--inset);
   padding: clamp(16px, 2.2vw, 28px);
   border-radius: 16px;
 }
@@ -149,7 +149,7 @@
   flex: 1;
   height: 12px;
   border-radius: 4px;
-  background: #304057;
+  background: var(--track);
 }
 .score-bars i:nth-child(4) {
   margin-right: 6px;
@@ -177,7 +177,7 @@
 }
 #structure ul {
   font-size: 14px;
-  color: #bfcee1;
+  color: var(--body-text);
   padding-left: 20px;
 }
 #structure li {
@@ -237,8 +237,8 @@
   vertical-align: 2px;
   font-size: 13px;
   color: var(--aqua);
-  background: #183c46;
-  border: 1px solid #2b5a63;
+  background: var(--aqua-selected);
+  border: 1px solid var(--aqua-outline);
   border-radius: 50%;
   width: 24px;
   height: 24px;
@@ -253,7 +253,7 @@
 }
 #structure .cell-info {
   border-left: 3px solid var(--gold);
-  background: #101d30;
+  background: var(--inset);
   border-radius: 0 10px 10px 0;
   padding: 10px 14px;
 }
@@ -278,7 +278,7 @@
   padding: 8px 0;
   border-bottom: 1px solid var(--line);
   font-size: 14px;
-  color: #cfdaea;
+  color: var(--strong);
 }
 .score-lines {
   margin-top: 8px;
@@ -338,10 +338,10 @@
   align-content: center;
   flex: 1;
   border-radius: 10px;
-  border: 1px solid #304057;
-  background: #0d1828;
+  border: 1px solid var(--track);
+  background: var(--inset);
   padding: 9px 6px;
-  color: #bfcee1;
+  color: var(--body-text);
 }
 .balance-flow i {
   font-style: normal;
@@ -354,7 +354,7 @@
   font-size: 18px;
 }
 #structure .picked {
-  background: #143439;
+  background: var(--aqua-soft);
   border-color: var(--aqua);
 }
 #structure .picked strong,
